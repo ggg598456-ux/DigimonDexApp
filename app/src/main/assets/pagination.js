@@ -8,6 +8,47 @@ let pageSize=5;
 let lastSignature='';
 let pendingSelection=null;
 let lastResults=null;
+let savedScroll=0;
+let savedAnchor=null;
+let lastLandscape=mq.matches;
+let restoring=false;
+
+function getResults(){
+  return root.querySelector('.layout .results');
+}
+function capturePosition(){
+  if(restoring)return;
+  const results=getResults();
+  if(!results)return;
+  if(!mq.matches){
+    savedScroll=results.scrollTop;
+    const items=Array.from(results.querySelectorAll(':scope > .mon'));
+    const top=results.getBoundingClientRect().top;
+    const item=items.find(el=>el.getBoundingClientRect().bottom>top+2);
+    if(item)savedAnchor=item.dataset.mon;
+  }else{
+    const item=results.querySelector('.mon:not([hidden])');
+    if(item)savedAnchor=item.dataset.mon;
+  }
+}
+function restorePosition(){
+  const results=getResults();
+  if(!results)return;
+  restoring=true;
+  if(!mq.matches){
+    const item=Array.from(results.querySelectorAll(':scope > .mon'))
+      .find(el=>el.dataset.mon===savedAnchor);
+    if(item){
+      const top=item.getBoundingClientRect().top-
+        results.getBoundingClientRect().top+results.scrollTop;
+      results.scrollTop=Math.max(0,top);
+    }else{
+      results.scrollTop=savedScroll;
+    }
+  }
+  requestAnimationFrame(()=>{restoring=false;});
+}
+
 
 const style=document.createElement('style');
 style.textContent=`
@@ -32,6 +73,13 @@ function update(){
   const changed=signature!==lastSignature;
 
   if(changed)page=0;
+  const landscape=mq.matches;
+  const rotated=landscape!==lastLandscape;
+  lastLandscape=landscape;
+  if(rotated&&landscape&&savedAnchor!==null){
+    const anchorIndex=items.findIndex(el=>el.dataset.mon===savedAnchor);
+    if(anchorIndex>=0)pendingSelection=savedAnchor;
+  }
   lastSignature=signature;
   lastResults=results;
 
@@ -102,6 +150,20 @@ const observer=new MutationObserver(()=>{
 });
 observer.observe(root,{childList:true});
 
-window.addEventListener('resize',()=>requestAnimationFrame(update));
+document.addEventListener('scroll',e=>{
+  if(e.target===getResults())capturePosition();
+},true);
+window.addEventListener('resize',()=>{
+  requestAnimationFrame(()=>{
+    update();
+    restorePosition();
+  });
+});
+window.addEventListener('orientationchange',()=>{
+  requestAnimationFrame(()=>{
+    update();
+    restorePosition();
+  });
+});
 requestAnimationFrame(update);
 })();
