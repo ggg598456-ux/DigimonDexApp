@@ -135,9 +135,19 @@ function update(){
 document.addEventListener('click',e=>{
   const button=e.target.closest('[data-page]');
   if(!button)return;
+  const scrollX=window.scrollX;
+  const scrollY=window.scrollY;
+  const rootScroll=document.scrollingElement?.scrollTop||0;
+  button.blur();
   pendingSelection=null;
   page+=Number(button.dataset.page);
   update();
+  const restore=()=>{
+    window.scrollTo(scrollX,scrollY);
+    if(document.scrollingElement)document.scrollingElement.scrollTop=rootScroll;
+  };
+  restore();
+  requestAnimationFrame(restore);
 });
 
 document.addEventListener('click',e=>{
