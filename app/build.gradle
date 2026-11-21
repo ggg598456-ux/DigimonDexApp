@@ -4,11 +4,11 @@ android {
     namespace 'com.digimondex.timestranger'
     compileSdk 35
     defaultConfig {
-        applicationId 'com.digimondex.timestranger.v03'
+        applicationId 'com.digimondex.timestranger.v04'
         minSdk 24
         targetSdk 35
         versionCode 1
-        versionName '0.3'
+        versionName '0.4'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

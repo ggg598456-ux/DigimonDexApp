@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- iOS 사파리 주소창·하단 바 색 (첫 화면은 다크. 테마를 바꾸면 app.js 가 갱신한다) -->
+<meta name="theme-color" content="#060b1a">
+<title>디지몬 타임 스트레인저 진화 트리 · 진화 조건</title>
+<meta name="description" content="디지몬 스토리 타임 스트레인저(디지몬 타임스트레인저)의 디지몬 476마리 진화 트리·진화 조건·기술 833종·성격 스킬을 그래프로 탐색하는 비공식 팬 사이트. 디지몬별 진화 정보 문서도 한국어·English·日本語로 제공합니다.">
+<!-- 네이버 서치어드바이저 사이트 소유 확인 -->
+<meta name="naver-site-verification" content="bbbbe8fd1e6f654f21a917247a8a40ac464ee78d" />
+<meta name="naver-site-verification" content="33a5cf8cc0a616ab7c5957bb95db07050b7d7cd8" />
+<meta name="msvalidate.01" content="0C88354BFBB3099D138DD9AFBD07F282" />
+<meta name="google-adsense-account" content="ca-pub-9204832944396914">
+<link rel="canonical" href="https://jsuk.cloud/">
+<!-- ALT:START -->
+<link rel="alternate" hreflang="ko" href="https://jsuk.cloud/">
+<link rel="alternate" hreflang="en" href="https://jsuk.cloud/en/">
+<link rel="alternate" hreflang="ja" href="https://jsuk.cloud/ja/">
+<link rel="alternate" hreflang="x-default" href="https://jsuk.cloud/en/">
+<!-- ALT:END -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="디지몬 진화 트리 · Digimon Evolution Tree">
+<meta property="og:title" content="디지몬 타임 스트레인저 진화 트리 · 진화 조건">
+<meta property="og:description" content="디지몬 스토리 타임 스트레인저(디지몬 타임스트레인저)의 디지몬 476마리 진화 트리·진화 조건·기술 833종·성격 스킬을 그래프로 탐색.">
+<meta property="og:url" content="https://jsuk.cloud/">
+<!-- 링크 미리보기 그림 — 파티 카드 정지본. 움짤(GIF)은 이 자리에서 어차피 한 컷으로만 나오므로
+     멈춘 그림을 물린다. 만드는 곳은 tools/shot-guide.mjs 의 saveOgCard(). 언어마다 한 장. -->
+<meta property="og:image" content="https://jsuk.cloudimages/og-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="디지몬 타임 스트레인저 진화 트리 · 진화 조건">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="ld-site">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "디지몬 진화 트리 · Digimon Evolution Tree",
+  "alternateName": ["Digimon Evolution Tree · Time Stranger", "デジモン進化ツリー・タイムストレンジャー"],
+  "url": "https://jsuk.cloud/",
+  "description": "디지몬 스토리 타임 스트레인저의 진화 트리·진화 조건·기술·성격 스킬 데이터베이스. Interactive evolution tree, requirements, skills and personality skills for Digimon Story: Time Stranger.",
+  "inLanguage": ["ko", "en", "ja"]
+}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="original.css">
+</head>
+<body>
+
+<!-- 그래프는 JS 로 그리지만, 본문·디지몬 링크·FAQ 는 아래 SEO 블록에 정적으로 들어 있다 -->
+<noscript>
+  <p>진화 트리 그래프는 JavaScript가 필요합니다. 디지몬별 진화 조건은 아래 목록이나 <a href="/d/">디지몬 도감</a>에서 볼 수 있습니다.</p>
+  <p>The interactive tree requires JavaScript. Evolution requirements are available on each Digimon's page — see the list below or the <a href="/en/d/">Digimon Index</a>.</p>
+  <p>進化ツリーのグラフにはJavaScriptが必要です。進化条件は下の一覧または<a href="/ja/d/">デジモン図鑑</a>から確認できます。</p>
+</noscript>
+
+<header class="topbar">
+  <a class="brand" href="/" title="처음 화면으로">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="5.4" y="2.6" width="13.2" height="18.8" rx="5.8"/><circle cx="12" cy="9.7" r="3.9"/><circle class="dv-lens" cx="12" cy="9.7" r="1.5" stroke="none"/><circle cx="9.2" cy="17.3" r=".95" fill="currentColor" stroke="none"/><circle cx="12" cy="17.3" r=".95" fill="currentColor" stroke="none"/><circle cx="14.8" cy="17.3" r=".95" fill="currentColor" stroke="none"/><path d="M18.6 7.4h2"/></svg></span>
+    <div class="brand-text">
+      <h1>디지몬 진화 트리</h1>
+      <p>디지몬 스토리 타임 스트레인저</p>
+    </div>
+  </a>
+
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+    <input id="search" type="search" placeholder="디지몬 이름 검색 (예: 아구몬)" autocomplete="off" spellcheck="false">
+    <button id="search-clear" class="icon-btn ghost" type="button" hidden aria-label="검색어 지우기">✕</button>
+    <div id="suggest" class="suggest" hidden role="listbox"></div>
+  </div>
+
+  <!-- 화면 전환 탭 — 좁은 화면에서는 이 줄만 가로로 밀어서 본다 -->
+  <nav class="tabs" aria-label="화면 전환">
+    <button id="view-home" class="seg active" type="button">홈</button>
+    <button id="view-graph" class="seg" type="button">진화 트리</button>
+    <button id="view-list" class="seg" type="button">목록</button>
+    <button id="view-coll" class="seg" type="button">모아 보기</button>
+    <button id="view-card" class="seg" type="button">파티 카드</button>
+    <button id="view-skill" class="seg" type="button">스킬</button>
+    <button id="view-pers" class="seg" type="button">성격</button>
+    <!-- 제작 탭은 아직 작성 중이라 버튼을 숨긴다. 주소로만 접근: /?view=craft -->
+    <button id="view-craft" class="seg" type="button">제작</button>
+    <button id="view-mission" class="seg" type="button">미션</button>
+    <button id="view-jogress" class="seg" type="button">조그레스</button>
+    <button id="view-agent" class="seg" type="button">에이전트</button>
+    <button id="view-board" class="seg seg-board" type="button">요청</button>
+  </nav>
+
+  <div class="topbar-actions">
+    <div id="art-seg" class="art-seg" role="group" aria-label="그림 방식">
+      <button class="aseg" data-art="dot" type="button" aria-pressed="false">도트</button>
+      <button class="aseg active" data-art="illust" type="button" aria-pressed="true">일러스트</button>
+    </div>
+    <div class="lang-dd">
+      <button id="lang-btn" class="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false"
+              title="언어 / Language" aria-label="언어 / Language">
+        <span id="lang-cur" class="lang-flag" aria-hidden="true"></span>
+        <svg class="lang-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div id="lang-menu" class="lang-menu" hidden role="listbox" aria-label="언어 선택 / Language">
+        <button class="lang-opt" data-lang="ko" role="option" type="button"><span class="lang-flag" data-f="ko" aria-hidden="true"></span>한국어</button>
+        <button class="lang-opt" data-lang="en" role="option" type="button"><span class="lang-flag" data-f="en" aria-hidden="true"></span>English</button>
+        <button class="lang-opt" data-lang="ja" role="option" type="button"><span class="lang-flag" data-f="ja" aria-hidden="true"></span>日本語</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- 홈 — 해시 없이 / 로 들어오면 이 화면. 각 탭 소개 카드 + 스토어 가격 패널.
+       언어별 블록은 build-pages.mjs 가 HOME 마커 사이에 만들고, 앱이 현재 언어 것만 보인다. -->
+  <section id="home-view" class="home-view">
+    <div class="home">
+      <div class="home-main">
+        <!-- 패치노트 요약 — build-pages.mjs 가 window.PATCH_NOTES 를 읽어 미리 그려 둔다
+             (직접 고치지 말고 빌더의 homePatchBody 를 고칠 것). 앱도 뜨자마자 같은 내용으로
+             다시 그리므로 화면은 그대로다 — 미리 그려 두는 이유는 앱이 뜨는 순간 상자가
+             생기며 홈 본문이 통째로 내려가던 흔들림(CLS)을 없애기 위해서다.
+             실을 것이 없으면 빌더가 상자째 hidden 으로 둔다. -->
+        <section id="home-patch" class="home-patch"><!-- PATCH:START --><div class="hpn-head">
+      <h3>패치노트</h3>
+      <span class="hpn-ver">v2.0.2</span>
+      <span class="hpn-date">2026-08-30</span>
+      <span class="patch-latest">최신</span>
+    </div>
+    <ul class="hpn-list"><li>
+      <span class="patch-k k-new">추가</span>
+      <span>「파티 카드」 탭을 새로 두었습니다. 주력 셋 · 보조 셋을 골라 카드 한 장을 굽습니다. 테이머 이름을 적을 수 있고, 네 컷이 도는 움짤(GIF)이나 멈춘 그림(PNG)으로 내려받습니다. 판형은 4:5 와 9:16 둘이라 그대로 올리기 좋고, 휴대폰에서는 바로 공유됩니다. 그림은 게임 도감의 도트 모델을 씁니다.</span>
+    </li><li>
+      <span class="patch-k k-new">추가</span>
+      <span>카드 바탕을 아홉 가운데 고릅니다 — 키아트 둘 · 로고 둘 · 시작의 신전 · 수호자의 궁전 · 유키 단 · 유키 카난, 그리고 「없음」. 조각 그림이 깔린 격자에서 눌러 고르고, 「그림 올리기」로 제 그림을 깔 수도 있습니다. 올린 그림은 이 브라우저 안에만 남습니다.</span>
+    </li></ul>
+    <button class="hpn-open" type="button">지난 패치노트 11개 모두 보기</button><!-- PATCH:END --></section>
+<!-- HOME:START -->
+<div class="home-lang" data-home-lang="ko" lang="ko">
+  <header class="home-head">
+    <div>
+      <h2 class="home-title">디지몬 타임 스트레인저 진화 트리</h2>
+      <p class="home-lead">디지몬 스토리 타임 스트레인저(디지몬 타임스트레인저)에 등장하는 디지몬 476마리의 진화 관계를 한 장의 그래프로 이어 놓은 비공식 팬 사이트입니다. 디지몬을 고르면 진화 전·진화 후가 단계별로 펼쳐지고, 두 디지몬 사이를 잇는 진화 경로도 찾을 수 있습니다.</p>
+      <p class="home-links"><a href="/guide/">해설 14편</a> · <a href="/d/">디지몬 도감 476마리</a> · <a href="/about/">사이트 소개</a></p>
+    </div>
+    <nav class="home-chain" aria-label="진화 계보 예">
+      <a href="/d/koromon/" data-mon="koromon"><img src="images/9.webp" alt="" width="64" height="64" loading="lazy"><span>코로몬</span></a>
+      <a href="/d/agumon/" data-mon="agumon"><img src="images/21.webp" alt="" width="64" height="64" loading="lazy"><span>아구몬</span></a>
+      <a href="/d/greymon/" data-mon="greymon"><img src="images/90.webp" alt="" width="64" height="64" loading="lazy"><span>그레이몬</span></a>
+      <a href="/d/metalgreymon/" data-mon="metalgreymon"><img src="images/223.webp" alt="" width="64" height="64" loading="lazy"><span>메탈그레이몬</span></a>
+      <a href="/d/wargreymon/" data-mon="wargreymon"><img src="images/312.webp" alt="" width="64" height="64" loading="lazy"><span>워그레이몬</span></a>
+    </nav>
+  </header>
+  <nav class="home-toc" aria-label="이 페이지 목차">
+    <b class="toc-cap">이 페이지 목차</b>
+      <a class="toc-go toc-patch" href="#home-patch">패치노트</a>
+      <a class="toc-go" href="#home-guides-ko">해설</a>
+      <a class="toc-go" href="#home-features-ko">화면 안내</a>
+      <a class="toc-go" href="#home-howto-ko">경로 찾기 쓰는 법</a>
+      <a class="toc-go" href="#home-faq-ko">자주 묻는 질문</a>
+      <a class="toc-go" href="#home-tips-ko">팁</a>
+      <a class="toc-go" href="#home-video-ko">공식 영상 「Prelude」</a>
+  </nav>
+  <section class="home-sec home-guides" id="home-guides-ko">
+    <h3>해설</h3>
+    <ol class="home-guide-list">
+      <li><a href="/guide/evolution-requirements/"><b>진화 조건 458건의 네 가지 규칙</b>
+        <span>진화 조건 458건은 제각각처럼 보여도 규칙 네 개로 거의 다 설명됩니다. 요구 랭크는 세대가 정하고, 능력치는 대개 두 개를 보며, 요구치는 세대마다 두 배쯤 뛰고, 83건은 능력치와 관계없는 조건입니다.</span></a>
+        <time datetime="2026-11-03">2026년 11월 3일</time></li>
+      <li><a href="/guide/mega-plus-routes/"><b>초궁극체 30마리로 가는 길</b>
+        <span>초궁극체 30마리 가운데 16마리는 능력치로, 11마리는 조그레스로 갑니다. 능력치 조건에 방어력은 한 번도 나오지 않고, 7마리가 오메가몬 계보에 몰려 있습니다.</span></a>
+        <time datetime="2026-11-03">2026년 11월 3일</time></li>
+      <li><a href="/guide/jogress-personalities/"><b>조그레스 소재는 초기 성격 그대로 쓰면 된다</b>
+        <span>조그레스 17건에 드는 소재 34자리(31마리)는 요구 성격이 모두 초기 성격과 같습니다. 성격을 바꾸지 않았다면 데려온 그대로 조그레스에 쓸 수 있습니다. 전체 표와 요구 성격 빈도를 실었습니다.</span></a>
+        <time datetime="2026-11-03">2026년 11월 3일</time></li>
+      <li><a href="/guide/bond-skills/"><b>유대 스킬을 요구하는 디지몬 11마리</b>
+        <span>진화 조건의 「용맹의 유대」 습득 수 46은 그 트리를 전부 찍으라는 뜻입니다. 스킬 하나면 되는 파피몬-우정의 유대-부터 네 트리 184개를 다 요구하는 크로노몬 HM · DM · 유피테르몬까지, 유대 스킬을 요구하는 11마리를 모았습니다.</span></a>
+        <time datetime="2026-11-03">2026년 11월 3일</time></li>
+      <li><a href="/guide/habitats/"><b>지역 47곳의 야생 디지몬 서식지</b>
+        <span>도감의 서식지 정보를 지역 기준으로 뒤집었습니다. 야생으로 나오는 디지몬은 108마리뿐이고 나머지 368마리는 진화로만 얻습니다. 야생 궁극체는 5마리이고 초궁극체는 없습니다.</span></a>
+        <time datetime="2026-11-03">2026년 11월 3일</time></li>
+      <li><a href="/guide/affinities/"><b>속성 · 원소 상성표로 본 약점 분포</b>
+        <span>476마리의 상성표를 칸마다 모았습니다. 속성 삼각형에는 예외가 없고, 약점이 하나도 없는 디지몬도 없습니다. 원소는 화염과 전기가 가장 잘 통하고 대지와 강철이 가장 자주 막힙니다.</span></a>
+        <time datetime="2026-11-03">2026년 11월 3일</time></li>
+      <li><a href="/guide/personalities/"><b>성격 16가지와 초기 성격 분포</b>
+        <span>성격 16가지가 올리는 능력치와 전용 장비, 성격 스킬을 표 하나에 모으고 476마리의 초기 성격 분포를 붙였습니다. 초기 성격이 진화 조건과 맞는 디지몬은 36%뿐입니다.</span></a>
+        <time datetime="2026-11-03">2026년 11월 3일</time></li>
+      <li><a href="/guide/evolution-branches/"><b>성숙기를 고르면 궁극체 후보가 줄어든다</b>
+        <span>성장기 한 마리가 갈 수 있는 궁극체는 중앙값 33마리인데, 성숙기를 고르는 순간 9마리로 줄어듭니다. 길이 가장 넓은 성장기는 플롯트몬(궁극체 48마리)이고, 아머체는 10마리 중 9마리가 막다른 길입니다.</span></a>
+        <time datetime="2026-11-03">2026년 11월 3일</time></li>
+      <li><a href="/guide/stat-focus-builds/"><b>능력치 몰아 키우기</b>
+        <span>진화 조건의 능력치를 육성 방향 기준으로 다시 묶었습니다. 성숙기→완전체→궁극체 라인 945개 중 같은 능력치 하나로 끝까지 가는 라인은 293개이고, 능력치 두 개만으로 끝나는 라인은 22개입니다.</span></a>
+        <time datetime="2026-11-03">2026년 11월 3일</time></li>
+      <li><a href="/guide/wild-catch-reach/"><b>야생에서 잡은 디지몬은 어디까지 가나</b>
+        <span>야생 108마리를 잡아 진화만 시켰을 때 궁극체 몇 마리까지 가는지 봤습니다. 유년기Ⅰ 푸니몬 · 뽀글몬에서는 궁극체 128마리 중 113마리로 갈 수 있지만 야생 완전체는 많아야 4마리입니다. 성장기 다섯 마리만 잡아도 궁극체 110마리가 열립니다.</span></a>
+        <time datetime="2026-11-03">2026년 11월 3일</time></li>
+      <li><a href="/guide/attribute-shifts/"><b>진화와 속성 변화</b>
+        <span>진화 연결 1,088건 중 속성이 그대로인 것은 절반 남짓(51.6%)이고, 성장기부터 궁극체까지 한 속성으로 가는 조합은 16.3%입니다. 궁극체의 속성은 완전체를 고를 때 거의 정해집니다.</span></a>
+        <time datetime="2026-11-03">2026년 11월 3일</time></li>
+      <li><a href="/guide/signature-skills/"><b>전용 기술 위력과 SP 효율</b>
+        <span>전용 공격기 601개를 세대별로 보면 성장기에서 초궁극체까지 위력은 2.1배 오르는 동안 SP는 5.6배 오릅니다. 위력 110 이상인 기술 22개 중 17개는 명중률이 낮거나 행동불능이 붙는 식의 대가가 있습니다.</span></a>
+        <time datetime="2026-11-03">2026년 11월 3일</time></li>
+      <li><a href="/guide/armor-hybrid/"><b>아머체와 하이브리드체는 능력치 없이 진화한다</b>
+        <span>아머체는 능력치 조건 대신 캡슐이 필요하고 10마리 중 9마리가 더 진화하지 않습니다. 하이브리드체는 코로나몬 · 쿠다몬에서 스사노오몬까지 능력치 조건 없이 네 번 진화합니다.</span></a>
+        <time datetime="2026-11-03">2026년 11월 3일</time></li>
+      <li><a href="/guide/dlc-mode-change/"><b>DLC 디지몬과 모드 체인지로 달라지는 것</b>
+        <span>DLC 디지몬 24마리가 진화 그래프 어디에 붙는지, 모드 체인지 35마리가 형태를 바꾸면 무엇이 달라지는지 봤습니다. 팩 1~3의 16마리 중 12마리는 다음 진화가 없고, 원소 상성과 전용 기술이 함께 바뀌는 모드 체인지는 18쌍 중 6쌍입니다.</span></a>
+        <time datetime="2026-11-03">2026년 11월 3일</time></li>
+    </ol>
+  </section>
+  <section class="home-sec" id="home-features-ko">
+    <h3>화면 안내</h3>
+    <p class="sec-lead">위쪽 탭마다 무엇이 있는지 적었습니다. 그림을 누르면 그 화면이 열립니다.</p>
+    <nav class="home-index" aria-label="화면">
+      <a class="hi-row" href="/?view=graph" data-view="graph">
+        <img src="images/guide/ko/tab-graph.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>진화 트리</b><span>디지몬을 고르면 진화 전·후가 단계별로 펼쳐집니다. 출발과 도착을 정하면 둘을 잇는 진화 경로도 찾아 줍니다.</span><em>진화 연결 1,088건</em></a>
+      <a class="hi-row" href="/?view=list" data-view="list">
+        <img src="images/guide/ko/tab-list.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>목록</b><span>전체 디지몬을 세대·속성·종족·인자로 걸러 보고, 도감 번호나 이름, 에이전트 랭크 순으로 정렬합니다.</span><em>476마리</em></a>
+      <a class="hi-row" href="/?view=coll" data-view="coll">
+        <img src="images/guide/ko/tab-coll.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>모아 보기</b><span>여성형(♥) · 초궁극체 · 로얄 나이츠 · 올림포스 12신 · 7대 마왕을 무리마다 한 화면에 늘어놓습니다. 진화 전과 진화 조건, 인게임 화면을 나란히 봅니다.</span><em>5가지</em></a>
+      <a class="hi-row" href="/?view=card" data-view="card">
+        <img src="images/guide/ko/tab-card.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>파티 카드</b><span>주력 셋과 보조 셋을 골라 나만의 파티 카드를 만듭니다. 도트 네 컷이 그대로 움직이는 GIF 로 받거나, 멈춘 그림 한 장으로 받습니다.</span><em>6마리 · 움짤</em></a>
+      <a class="hi-row" href="/?view=skill" data-view="skill">
+        <img src="images/guide/ko/tab-skill.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>스킬</b><span>기술마다 위력·SP·명중률·부가 효과를 적어 두었고, 원소나 물리/마법, 역할, 인자로 걸러 찾습니다.<br><b class="hi-note">스페셜 스킬마다 게임 속 시전 장면을 붙였습니다</b></span><em>833종</em></a>
+      <a class="hi-row" href="/?view=pers" data-view="pers">
+        <img src="images/guide/ko/tab-pers.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>성격</b><span>성격은 박애·용맹·지계·우호 네 문장으로 나뉩니다. 문장마다 공통으로 붙는 스킬과 성격마다 따로 붙는 스킬을 나눠 보여 줍니다.</span><em>16가지</em></a>
+      <a class="hi-row" href="/?view=craft" data-view="craft">
+        <img src="images/guide/ko/tab-craft.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>제작</b><span>만들 수 있는 아이템마다 어떤 재료가 몇 개 드는지 한 표로 봅니다.</span><em></em></a>
+      <a class="hi-row" href="/?view=mission" data-view="mission">
+        <img src="images/guide/ko/tab-mission.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>미션</b><span>미션마다 받는 조건과 보상을 해금되는 순서대로 늘어놓았습니다.</span><em>79건</em></a>
+      <a class="hi-row" href="/?view=jogress" data-view="jogress">
+        <img src="images/guide/ko/tab-jogress.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>조그레스</b><span>두 디지몬을 합쳐야 하는 진화만 모았습니다. 조합과 조건을 보고 그래프로 바로 넘어갑니다.</span><em>17건</em></a>
+      <a class="hi-row" href="/?view=agent" data-view="agent">
+        <img src="images/guide/ko/tab-agent.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>에이전트</b><span>에이전트 스킬 트리 전체를 옮겨 놓았습니다. 유대 다섯 계통의 효과와 코스트, 전제 스킬을 보면서 직접 찍어 볼 수 있습니다.</span><em>스킬 208종</em></a>
+    </nav>
+  </section>
+  <section class="home-sec home-howto" id="home-howto-ko">
+    <h3>경로 찾기 쓰는 법</h3>
+    <p class="sec-lead">지금 키우는 디지몬에서 목표 디지몬까지 몇 단계를 거치는지, 단계마다 무엇이 필요한지 한 번에 봅니다. 같은 세대끼리도 됩니다. 아구몬에서 길몬까지를 예로 들면 이렇습니다.</p>
+    <ol>
+      <li>
+        <a href="/?from=agumon&to=guilmon" data-view="graph" data-from="agumon" data-to="guilmon"><img src="images/guide/ko/path-1.webp" alt="경로 찾기 1단계 화면" width="1000" height="468" loading="lazy" decoding="async"></a>
+        <b>진화 트리 탭에서 「경로 찾기」를 누릅니다</b><p>위쪽 도구 줄이 출발·도착 칸으로 바뀌고, 출발에는 지금 보고 있던 디지몬이 들어갑니다.</p>
+      </li>
+      <li>
+        <a href="/?from=agumon&to=guilmon" data-view="graph" data-from="agumon" data-to="guilmon"><img src="images/guide/ko/path-2.webp" alt="경로 찾기 2단계 화면" width="1000" height="468" loading="lazy" decoding="async"></a>
+        <b>도착 칸을 누르고 목표 디지몬을 고릅니다</b><p>이름 일부만 쳐도 후보가 뜹니다. 출발 칸도 같은 방법으로 바꿀 수 있습니다.</p>
+      </li>
+      <li>
+        <a href="/?from=agumon&to=guilmon" data-view="graph" data-from="agumon" data-to="guilmon"><img src="images/guide/ko/path-3.webp" alt="경로 찾기 3단계 화면" width="1000" height="468" loading="lazy" decoding="async"></a>
+        <b>경로가 그려집니다</b><p>가장 짧은 길이 단계별로 이어지고, 카드마다 그 단계의 진화 조건(랭크·능력치)이 적혀 있습니다. 같은 세대로 갈 때는 이렇게 아래 세대(코로몬)로 되돌아갔다 오거나 위 세대(지오그레이몬)를 거칩니다. 카드를 누르면 오른쪽에 그 디지몬의 상세가 열립니다.</p>
+      </li>
+    </ol>
+    <p class="howto-try"><a href="/?from=agumon&to=guilmon" data-view="graph" data-from="agumon" data-to="guilmon">이 예시 열어 보기: 아구몬 → 길몬</a></p>
+  </section>
+  <section class="home-sec home-faq" id="home-faq-ko">
+    <h3>자주 묻는 질문</h3>
+    <div class="home-seo-slot"></div>
+  </section>
+  <section class="home-sec home-tips" id="home-tips-ko">
+    <h3>팁</h3>
+    <p class="sec-lead">눌러 보기 전에는 있는지 모르고 지나치기 쉬운 기능입니다.</p>
+    <ul class="tip-list">
+      <li><a class="tip-card" href="/female/"><b>무리별로 모아 보기</b><p>여성형(♥) · 초궁극체 · 로얄 나이츠 · 올림포스 12신 · 7대 마왕을 무리마다 한 장에 모았습니다. 진화 전과 진화 조건 옆에 인게임 도감과 전용 기술 장면을 붙였고, 카드를 누르면 그 디지몬의 진화 트리로 넘어갑니다.</p><em class="tip-go">모아 보기</em></a></li>
+      <li><a class="tip-card" href="/?view=skill&clips=1" data-view="skill" data-skclips="1"><b>기술 쓰는 장면 보기</b><p>장면은 스페셜 스킬에만 있습니다. 아래를 누르면 스킬 탭이 스페셜만 남긴 채, 기술마다 게임에서 쓰는 장면을 펼쳐 놓고 열립니다. 줄 오른쪽의 ▶ 로 하나씩 접었다 펼 수도 있습니다.</p><em class="tip-go">장면 모아 보기</em></a></li>
+      <li><div class="tip-card"><b>상세 패널 폭 바꾸기</b><p>오른쪽 상세 패널의 왼쪽 가장자리를 끌면 넓어지고, 인게임 화면도 그만큼 커집니다. 두 번 누르면 기본 폭으로 돌아가고, 정한 폭은 기억합니다.</p></div></li>
+      <li><div class="tip-card"><b>도트와 일러스트</b><p>위쪽 오른편의 「도트 · 일러스트」로 사이트 안의 그림을 통째로 바꿉니다. 도트가 없는 디지몬은 일러스트 그대로 나옵니다.</p></div></li>
+    </ul>
+  </section>
+  <section class="home-sec home-video" id="home-video-ko">
+    <h3>공식 영상 「Prelude」</h3>
+    <p class="sec-lead">게임 본편이 시작되기 3년 전을 그린 공식 단편 애니메이션 「Prelude」입니다. <a href="https://www.youtube.com/@bandainamcoentkorea" target="_blank" rel="noopener noreferrer">반다이남코 엔터테인먼트 코리아 공식 채널</a></p>
+    <div class="yt-card">
+      <a class="yt-frame" href="https://www.youtube.com/watch?v=0bbwYxWiq_s" target="_blank" rel="noopener noreferrer"
+        data-yt="0bbwYxWiq_s" aria-label="영상 재생: '디지몬 스토리 타임 스트레인저' 전일담 단편 애니메이션 '디지몬 스토리 타임 스트레인저 Prelude'">
+        <img class="yt-thumb" src="https://i.ytimg.com/vi/0bbwYxWiq_s/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+        <span class="yt-play" aria-hidden="true"></span>
+      </a>
+      <div class="yt-meta">
+        <b class="yt-title">'디지몬 스토리 타임 스트레인저' 전일담 단편 애니메이션 '디지몬 스토리 타임 스트레인저 Prelude'</b>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="home-lang" data-home-lang="en" lang="en" hidden>
+  <header class="home-head">
+    <div>
+      <h2 class="home-title">Digimon Time Stranger Evolution Tree</h2>
+      <p class="home-lead">An unofficial fan site that maps how all 476 Digimon in Digimon Story: Time Stranger evolve into one another. Pick a Digimon to expand its prior and next evolutions step by step, or search for the evolution path between any two Digimon.</p>
+      <p class="home-links"><a href="/en/guide/">14 guides</a> · <a href="/en/d/">Digimon index (476)</a> · <a href="/en/about/">About this site</a></p>
+    </div>
+    <nav class="home-chain" aria-label="An evolution line">
+      <a href="/en/d/koromon/" data-mon="koromon"><img src="images/9.webp" alt="" width="64" height="64" loading="lazy"><span>Koromon</span></a>
+      <a href="/en/d/agumon/" data-mon="agumon"><img src="images/21.webp" alt="" width="64" height="64" loading="lazy"><span>Agumon</span></a>
+      <a href="/en/d/greymon/" data-mon="greymon"><img src="images/90.webp" alt="" width="64" height="64" loading="lazy"><span>Greymon</span></a>
+      <a href="/en/d/metalgreymon/" data-mon="metalgreymon"><img src="images/223.webp" alt="" width="64" height="64" loading="lazy"><span>MetalGreymon</span></a>
+      <a href="/en/d/wargreymon/" data-mon="wargreymon"><img src="images/312.webp" alt="" width="64" height="64" loading="lazy"><span>WarGreymon</span></a>
+    </nav>
+  </header>
+  <nav class="home-toc" aria-label="On this page">
+    <b class="toc-cap">On this page</b>
+      <a class="toc-go toc-patch" href="#home-patch">Patch notes</a>
+      <a class="toc-go" href="#home-guides-en">Guides</a>
+      <a class="toc-go" href="#home-features-en">What you can do</a>
+      <a class="toc-go" href="#home-howto-en">How to find a path</a>
+      <a class="toc-go" href="#home-faq-en">Frequently asked questions</a>
+      <a class="toc-go" href="#home-tips-en">Tips</a>
+      <a class="toc-go" href="#home-video-en">Official video &quot;Prelude&quot;</a>
+  </nav>
+  <section class="home-sec home-guides" id="home-guides-en">
+    <h3>Guides</h3>
+    <ol class="home-guide-list">
+      <li><a href="/en/guide/evolution-requirements/"><b>Evolution requirements</b>
+        <span>Tallying every evolution requirement in Digimon Story: Time Stranger reveals four rules: Agent rank is fixed per stage, most evolutions ask for exactly two stats, thresholds roughly double each stage, and 83 conditions are not about stats at all.</span></a>
+        <time datetime="2026-11-03">November 3, 2026</time></li>
+      <li><a href="/en/guide/mega-plus-routes/"><b>Mega+ Digimon</b>
+        <span>Every evolution condition for the 30 Mega+ in Time Stranger, sorted by route: 11 Jogress, 16 by stats, 2 by Bond skills, 1 mode change. DEF never appears in a condition, and seven of the 30 come from the Omnimon family.</span></a>
+        <time datetime="2026-08-23">August 23, 2026</time></li>
+      <li><a href="/en/guide/jogress-personalities/"><b>Jogress Digimon</b>
+        <span>The 34 material slots (31 Digimon) in Time Stranger's 17 Jogress evolutions, with the required personality next to each one's starting personality. All 34 match. Full table plus how often each personality is asked for.</span></a>
+        <time datetime="2026-11-03">November 3, 2026</time></li>
+      <li><a href="/en/guide/bond-skills/"><b>Evolution by agent skills</b>
+        <span>The evolution condition &quot;46 Bond of Valor skills learned&quot; is the entire tree. Eleven Digimon ask for Bond skills: six in the Aegiomon line, three (Chronomon HM, DM and Jupitermon) that need all 184 skills in four trees, and Gabumon (Bond of Friendship), which needs one.</span></a>
+        <time datetime="2026-08-23">August 23, 2026</time></li>
+      <li><a href="/en/guide/habitats/"><b>Digimon habitats</b>
+        <span>The Time Stranger Field Guide's habitat entries turned around: which Digimon appear in each of the 47 areas. 108 wild Digimon, 368 evolution-only. Five wild Mega, no Mega+. Full list per area.</span></a>
+        <time datetime="2026-08-23">August 23, 2026</time></li>
+      <li><a href="/en/guide/affinities/"><b>Attribute and element affinities</b>
+        <span>All 14 affinity slots for the 476 Digimon in Time Stranger, counted. The attribute triangle holds for all 409 typed Digimon, nobody has zero weaknesses, Fire and Electric land most often, Earth and Steel are resisted most. Chaosmon and Moyamon have seven weak points; 67 Digimon have an immunity.</span></a>
+        <time datetime="2026-08-23">August 23, 2026</time></li>
+      <li><a href="/en/guide/personalities/"><b>Personalities</b>
+        <span>One table of what each of Time Stranger's 16 personalities raises, its exclusive equipment and its skills, plus the starting personality of all 476 Digimon. From 77 Zealous down to one Brave and one Compassionate, and zero Astute or Adoring. Only 36% of Digimon start with a personality that matches their evolution condition.</span></a>
+        <time datetime="2026-08-23">August 23, 2026</time></li>
+      <li><a href="/en/guide/evolution-branches/"><b>Evolution branches</b>
+        <span>Following all 1,088 evolution links in Time Stranger to the end, a Rookie reaches a median of 33 Megas, and only 9 once you pick a Champion. Salamon keeps the most open (48 Megas), while 9 of the 10 Armor Digimon are dead ends.</span></a>
+        <time datetime="2026-10-19">October 19, 2026</time></li>
+      <li><a href="/en/guide/stat-focus-builds/"><b>Stat-focus builds</b>
+        <span>The seven stats in evolution requirements, recounted from a raising point of view. Of the 81 Digimon that need only one stat, 56 are Champions, and of 945 Champion → Ultimate → Mega lines, 293 keep the same stat to the end and 22 can be finished on two stats alone.</span></a>
+        <time datetime="2026-10-19">October 19, 2026</time></li>
+      <li><a href="/en/guide/wild-catch-reach/"><b>How far a wild catch can evolve</b>
+        <span>How many Megas each of the 108 wild Digimon reaches by evolving upward: 113 of 128 from the In-Training I Punimon and Pabumon, 47 from the best Rookie, Impmon, and at most 4 from a wild Ultimate. Five Rookie catches open routes to 110 Megas.</span></a>
+        <time datetime="2026-10-19">October 19, 2026</time></li>
+      <li><a href="/en/guide/attribute-shifts/"><b>Attribute changes through evolution</b>
+        <span>Across the 1,088 evolution links in Time Stranger, the attribute stays the same 51.6% of the time, and only 16.3% of Rookie-to-Mega routes keep one attribute throughout. All 61 Rookies that lead to a Mega can still reach every attribute; the Mega’s attribute is mostly fixed when you pick the Ultimate.</span></a>
+        <time datetime="2026-10-19">October 19, 2026</time></li>
+      <li><a href="/en/guide/signature-skills/"><b>Signature skill power and SP efficiency</b>
+        <span>Counting the 601 attacks among the 652 signature skills by stage, median power rises from 45 at Rookie to 95 at Mega+ (2.1×) while median SP rises from 55 to 310 (5.6×). 17 of the 22 attacks with 110+ power carry a cost such as low accuracy or a lost turn, and all-enemy attacks have 65% of single-target power.</span></a>
+        <time datetime="2026-10-19">October 19, 2026</time></li>
+      <li><a href="/en/guide/armor-hybrid/"><b>Armor and Hybrid Digimon</b>
+        <span>All 10 Armor and 11 Hybrid Digimon, with their requirements set beside the main line. Armor forms ask for zero stats but need a capsule, and 9 of the 10 evolve no further; the Hybrid line runs from Coronamon and Kudamon to Susanomon in four evolutions without a single stat threshold.</span></a>
+        <time datetime="2026-10-19">October 19, 2026</time></li>
+      <li><a href="/en/guide/dlc-mode-change/"><b>DLC Digimon and mode changes</b>
+        <span>Where the 24 DLC Digimon attach to the evolution graph, and what actually changes when the 35 Digimon in 17 mode-change groups switch form. 12 of the 16 Pack 1–3 Digimon have no next evolution, and 6 of the 18 mode-change pairs change both elemental matchups and signature skills.</span></a>
+        <time datetime="2026-10-19">October 19, 2026</time></li>
+    </ol>
+  </section>
+  <section class="home-sec" id="home-features-en">
+    <h3>What you can do</h3>
+    <p class="sec-lead">What each tab at the top shows. Click a picture to open that screen.</p>
+    <nav class="home-index" aria-label="Sections">
+      <a class="hi-row" href="/en/?view=graph" data-view="graph">
+        <img src="images/guide/en/tab-graph.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>Evolution Tree</b><span>Pick a Digimon and its prior and next evolutions unfold step by step. Set a start and a goal to find the path between them.</span><em>1,088 evolution links</em></a>
+      <a class="hi-row" href="/en/?view=list" data-view="list">
+        <img src="images/guide/en/tab-list.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>List</b><span>Filter every Digimon by stage, attribute, type and factor, and sort by index number, name or Agent Rank.</span><em>476 Digimon</em></a>
+      <a class="hi-row" href="/en/?view=coll" data-view="coll">
+        <img src="images/guide/en/tab-coll.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>Collections</b><span>Female (♥), Mega+, Royal Knights, Olympos XII and the Seven Great Demon Lords, one group per screen — what each evolves from, what it takes and how it looks in game.</span><em>5 collections</em></a>
+      <a class="hi-row" href="/en/?view=card" data-view="card">
+        <img src="images/guide/en/tab-card.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>Party Card</b><span>Pick three main and three support Digimon to build your own party card. Save it as a GIF that keeps all four sprite frames, or as a still image.</span><em>6 slots · GIF</em></a>
+      <a class="hi-row" href="/en/?view=skill" data-view="skill">
+        <img src="images/guide/en/tab-skill.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>Skills</b><span>Power, SP, accuracy and side effects for each skill, filterable by element, physical or magic, role and factor.<br><b class="hi-note">Special skills now come with their in-game animations</b></span><em>833 skills</em></a>
+      <a class="hi-row" href="/en/?view=pers" data-view="pers">
+        <img src="images/guide/en/tab-pers.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>Personality</b><span>Personalities fall into four schools. See which skills each school and each personality grants.</span><em>16 personalities</em></a>
+      <a class="hi-row" href="/en/?view=craft" data-view="craft">
+        <img src="images/guide/en/tab-craft.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>Crafting</b><span>One table of every craftable item with the materials and quantities it needs.</span><em></em></a>
+      <a class="hi-row" href="/en/?view=mission" data-view="mission">
+        <img src="images/guide/en/tab-mission.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>Missions</b><span>Every mission with what unlocks it and what it pays, listed in unlock order.</span><em>79 missions</em></a>
+      <a class="hi-row" href="/en/?view=jogress" data-view="jogress">
+        <img src="images/guide/en/tab-jogress.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>Jogress</b><span>Only the evolutions that need two Digimon combined. Check the pair and its conditions, then jump to the graph.</span><em>17 combinations</em></a>
+      <a class="hi-row" href="/en/?view=agent" data-view="agent">
+        <img src="images/guide/en/tab-agent.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>Agent</b><span>The whole Agent skill tree. Look up the effect, cost and prerequisite of every skill across the five Bond branches, and try a build by clicking.</span><em>208 skills</em></a>
+    </nav>
+  </section>
+  <section class="home-sec home-howto" id="home-howto-en">
+    <h3>How to find a path</h3>
+    <p class="sec-lead">See how many steps separate the Digimon you are raising from the one you want, and what each step needs. It works between Digimon of the same stage too. Agumon to Guilmon, for example:</p>
+    <ol>
+      <li>
+        <a href="/en/?from=agumon&to=guilmon" data-view="graph" data-from="agumon" data-to="guilmon"><img src="images/guide/en/path-1.webp" alt="Path finding, step 1" width="1000" height="468" loading="lazy" decoding="async"></a>
+        <b>Press &quot;Find Path&quot; on the Evolution Tree tab</b><p>The toolbar switches to a start and a goal slot. The start is filled with the Digimon you were looking at.</p>
+      </li>
+      <li>
+        <a href="/en/?from=agumon&to=guilmon" data-view="graph" data-from="agumon" data-to="guilmon"><img src="images/guide/en/path-2.webp" alt="Path finding, step 2" width="1000" height="468" loading="lazy" decoding="async"></a>
+        <b>Press the goal slot and pick your target</b><p>Typing part of the name is enough. The start slot works the same way.</p>
+      </li>
+      <li>
+        <a href="/en/?from=agumon&to=guilmon" data-view="graph" data-from="agumon" data-to="guilmon"><img src="images/guide/en/path-3.webp" alt="Path finding, step 3" width="1000" height="468" loading="lazy" decoding="async"></a>
+        <b>The path is drawn</b><p>The shortest route appears step by step, and each card shows that step's requirements (rank and stats). Between two Digimon of the same stage the route drops back a stage (Koromon) or goes up one (GeoGreymon) and comes back. Click a card to open its details on the right.</p>
+      </li>
+    </ol>
+    <p class="howto-try"><a href="/en/?from=agumon&to=guilmon" data-view="graph" data-from="agumon" data-to="guilmon">Open this example: Agumon → Guilmon</a></p>
+  </section>
+  <section class="home-sec home-faq" id="home-faq-en">
+    <h3>Frequently asked questions</h3>
+    <div class="home-seo-slot"></div>
+  </section>
+  <section class="home-sec home-tips" id="home-tips-en">
+    <h3>Tips</h3>
+    <p class="sec-lead">A few things the site can do that are easy to miss until someone points them out.</p>
+    <ul class="tip-list">
+      <li><a class="tip-card" href="/en/female/"><b>Digimon by the group they belong to</b><p>Five pages gather Digimon by the group they belong to — Female (♥), Mega+, Royal Knights, Olympos XII and the Seven Great Demon Lords. Each card shows what that Digimon evolves from, what it takes and how it looks in game; click one to open its evolution tree.</p><em class="tip-go">See them all</em></a></li>
+      <li><a class="tip-card" href="/en/?view=skill&clips=1" data-view="skill" data-skclips="1"><b>Watch the skill animations</b><p>Only signature skills have animations. The link below opens the skill tab narrowed to signature skills, with every animation already unfolded. The ▶ on a row folds or unfolds just that one.</p><em class="tip-go">Watch them all</em></a></li>
+      <li><div class="tip-card"><b>Resize the detail panel</b><p>Drag the left edge of the detail panel to widen it — the in-game screens grow with it. Double-click the edge to go back to the default width; your choice is remembered.</p></div></li>
+      <li><div class="tip-card"><b>Dot sprites or artwork</b><p>The “Dot · Artwork” switch at the top right changes every picture on the site at once. Digimon without a sprite stay as artwork.</p></div></li>
+    </ul>
+  </section>
+  <section class="home-sec home-video" id="home-video-en">
+    <h3>Official video &quot;Prelude&quot;</h3>
+    <p class="sec-lead">The official short anime &quot;Prelude&quot;, set three years before the game begins. <a href="https://www.youtube.com/@BandaiNamcoAmerica" target="_blank" rel="noopener noreferrer">Bandai Namco Entertainment America</a></p>
+    <div class="yt-card">
+      <a class="yt-frame" href="https://www.youtube.com/watch?v=iog8eM9JBv8" target="_blank" rel="noopener noreferrer"
+        data-yt="iog8eM9JBv8" aria-label="Play video: Digimon Story Time Stranger | Anime Short | Prelude">
+        <img class="yt-thumb" src="https://i.ytimg.com/vi/iog8eM9JBv8/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+        <span class="yt-play" aria-hidden="true"></span>
+      </a>
+      <div class="yt-meta">
+        <b class="yt-title">Digimon Story Time Stranger | Anime Short | Prelude</b>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="home-lang" data-home-lang="ja" lang="ja" hidden>
+  <header class="home-head">
+    <div>
+      <h2 class="home-title">デジモン タイムストレンジャー 進化ツリー</h2>
+      <p class="home-lead">デジモンストーリー タイムストレンジャー（デジモン タイムストレンジャー）に登場する全476体の進化関係を一枚のグラフにまとめた非公式ファンサイトです。デジモンを選ぶと進化前・進化後が段階的に展開し、2体をつなぐ進化ルートも検索できます。</p>
+      <p class="home-links"><a href="/ja/guide/">解説14本</a> · <a href="/ja/d/">デジモン図鑑476体</a> · <a href="/ja/about/">サイトについて</a></p>
+    </div>
+    <nav class="home-chain" aria-label="進化系統の例">
+      <a href="/ja/d/koromon/" data-mon="koromon"><img src="images/9.webp" alt="" width="64" height="64" loading="lazy"><span>コロモン</span></a>
+      <a href="/ja/d/agumon/" data-mon="agumon"><img src="images/21.webp" alt="" width="64" height="64" loading="lazy"><span>アグモン</span></a>
+      <a href="/ja/d/greymon/" data-mon="greymon"><img src="images/90.webp" alt="" width="64" height="64" loading="lazy"><span>グレイモン</span></a>
+      <a href="/ja/d/metalgreymon/" data-mon="metalgreymon"><img src="images/223.webp" alt="" width="64" height="64" loading="lazy"><span>メタルグレイモン</span></a>
+      <a href="/ja/d/wargreymon/" data-mon="wargreymon"><img src="images/312.webp" alt="" width="64" height="64" loading="lazy"><span>ウォーグレイモン</span></a>
+    </nav>
+  </header>
+  <nav class="home-toc" aria-label="このページの目次">
+    <b class="toc-cap">このページの目次</b>
+      <a class="toc-go toc-patch" href="#home-patch">パッチノート</a>
+      <a class="toc-go" href="#home-guides-ja">解説</a>
+      <a class="toc-go" href="#home-features-ja">画面の案内</a>
+      <a class="toc-go" href="#home-howto-ja">経路検索の使い方</a>
+      <a class="toc-go" href="#home-faq-ja">よくある質問</a>
+      <a class="toc-go" href="#home-tips-ja">ヒント</a>
+      <a class="toc-go" href="#home-video-ja">公式映像「Prelude」</a>
+  </nav>
+  <section class="home-sec home-guides" id="home-guides-ja">
+    <h3>解説</h3>
+    <ol class="home-guide-list">
+      <li><a href="/ja/guide/evolution-requirements/"><b>進化条件まとめ</b>
+        <span>タイムストレンジャーの進化条件458件を項目ごとに数えると、ルールは4つにまとまります。世代ごとの要求ランク、最も多く要求されるステータス、世代ごとに倍になる要求値、ステータスでは満たせない83件。</span></a>
+        <time datetime="2026-11-03">2026年11月3日</time></li>
+      <li><a href="/ja/guide/mega-plus-routes/"><b>超究極体まとめ</b>
+        <span>タイムストレンジャーの超究極体30体の進化条件をすべて並べ、到達経路を数えました。ジョグレス11、ステータス16、絆2、モードチェンジ1。ステータス条件に防御力は一度も出ず、オメガモン系統だけで7体あります。</span></a>
+        <time datetime="2026-08-23">2026年8月23日</time></li>
+      <li><a href="/ja/guide/jogress-personalities/"><b>ジョグレスデジモンまとめ</b>
+        <span>タイムストレンジャーのジョグレス17件、素材34枠（31体）について要求性格と初期性格を並べて比べたところ、34件すべて一致しました。性格をいじっていない素材ならそのままジョグレスできます。全一覧と要求性格の頻度。</span></a>
+        <time datetime="2026-11-03">2026年11月3日</time></li>
+      <li><a href="/ja/guide/bond-skills/"><b>エージェントスキルによる進化</b>
+        <span>進化条件の「勇壮の絆 習得数46」はそのツリー全体です。要求するデジモンは11体。アイギオモン系統6体、4ツリー184個すべてを要求するクロノモン HM・DM・ユピテルモン、スキル1つで済むガブモン-友情の絆-。</span></a>
+        <time datetime="2026-08-23">2026年8月23日</time></li>
+      <li><a href="/ja/guide/habitats/"><b>デジモンの生息地まとめ</b>
+        <span>タイムストレンジャー図鑑の生息地を逆にして、47エリアごとに出現するデジモンをまとめました。野生108体、進化専用368体。野生の究極体は5体、超究極体はなし。エリア別の全一覧。</span></a>
+        <time datetime="2026-08-23">2026年8月23日</time></li>
+      <li><a href="/ja/guide/affinities/"><b>属性・相性まとめ</b>
+        <span>タイムストレンジャー476体の相性表14枠をすべて数えました。三すくみは409体で例外なし、弱点0個は0体、火炎・電気が最も通り、地面・鋼鉄が最も防がれます。弱点7個のカオスモン・モヤモン、無効持ち67体。</span></a>
+        <time datetime="2026-08-23">2026年8月23日</time></li>
+      <li><a href="/ja/guide/personalities/"><b>性格まとめ</b>
+        <span>タイムストレンジャーの性格16種が上げるステータス・専用装備・性格スキルを1つの表に、476体の初期性格の分布を添えました。熱血77体から勇敢・人情家1体まで、聡慧・慈愛は0。初期性格が進化条件と合うデジモンは36%。</span></a>
+        <time datetime="2026-08-23">2026年8月23日</time></li>
+      <li><a href="/ja/guide/evolution-branches/"><b>進化の分岐まとめ</b>
+        <span>タイムストレンジャーの進化のつながり1,088本を最後までたどると、成長期1体が届く究極体は中央値33体で、成熟期を選んだ時点で9体に減ります。最も広い成長期はプロットモン（究極体48体）で、アーマー体は10体中9体が行き止まりです。</span></a>
+        <time datetime="2026-10-19">2026年10月19日</time></li>
+      <li><a href="/ja/guide/stat-focus-builds/"><b>ステータス特化の育成</b>
+        <span>進化条件のステータス7種を、育成の向きから数え直しました。ステータスを1つだけ要求するデジモン81体のうち56体が成熟期で、成熟期→完全体→究極体のライン945通りのうち同じステータスが最後まで続くのは293通り、ステータス2つだけで完結するのは22通りです。</span></a>
+        <time datetime="2026-10-19">2026年10月19日</time></li>
+      <li><a href="/ja/guide/wild-catch-reach/"><b>野生で捕まえたデジモンはどこまで進化できるか</b>
+        <span>野生108体から進化だけをたどって届く究極体を数えました。幼年期Ⅰのプニモン・バブモンは128体中113体、成長期1位のインプモンは47体、野生の完全体は多くて4体。成長期5体で究極体110体への道が開きます。</span></a>
+        <time datetime="2026-10-19">2026年10月19日</time></li>
+      <li><a href="/ja/guide/attribute-shifts/"><b>進化と属性の変化</b>
+        <span>タイムストレンジャーの進化のつながり1,088件のうち属性が変わらないのは51.6%、成長期から究極体まで同じ属性で進む組み合わせは16.3%です。究極体までつながる成長期61体はすべて3属性の究極体に届き、究極体の属性は完全体を選ぶ時点でほぼ決まります。</span></a>
+        <time datetime="2026-10-19">2026年10月19日</time></li>
+      <li><a href="/ja/guide/signature-skills/"><b>専用スキルの威力とSP効率</b>
+        <span>専用スキル652個のうち攻撃技601個を世代別に数えると、威力の中央値は成長期45から超究極体95へ2.1倍、SPは55から310へ5.6倍に上がります。威力110以上の22個中17個には命中率・行動不能などの代償があり、敵全体技の威力は単体技の65%です。</span></a>
+        <time datetime="2026-10-19">2026年10月19日</time></li>
+      <li><a href="/ja/guide/armor-hybrid/"><b>アーマー体・ハイブリッド体まとめ</b>
+        <span>アーマー体10体とハイブリッド体11体の進化条件を本筋と並べました。アーマー体はステータス条件が0個の代わりにカプセルが必要で、10体中9体はその先がありません。ハイブリッド体はコロナモン・クダモンからスサノオモンまで、ステータス条件なしで4回進化します。</span></a>
+        <time datetime="2026-10-19">2026年10月19日</time></li>
+      <li><a href="/ja/guide/dlc-mode-change/"><b>DLCデジモンとモードチェンジまとめ</b>
+        <span>DLCデジモン24体が進化グラフのどこに付くのか、モードチェンジ17グループ35体が形態を変えると何が変わるのかを数えました。パック1〜3の16体のうち12体は進化先がなく、モードチェンジ18組のうち元素相性と専用スキルが両方変わるのは6組です。</span></a>
+        <time datetime="2026-10-19">2026年10月19日</time></li>
+    </ol>
+  </section>
+  <section class="home-sec" id="home-features-ja">
+    <h3>画面の案内</h3>
+    <p class="sec-lead">上のタブごとに何があるかを書きました。画像を押すとその画面が開きます。</p>
+    <nav class="home-index" aria-label="画面">
+      <a class="hi-row" href="/ja/?view=graph" data-view="graph">
+        <img src="images/guide/ja/tab-graph.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>進化ツリー</b><span>デジモンを選ぶと進化前・進化後が段階ごとに広がります。出発と目標を決めれば、2体をつなぐルートも探せます。</span><em>進化リンク 1,088件</em></a>
+      <a class="hi-row" href="/ja/?view=list" data-view="list">
+        <img src="images/guide/ja/tab-list.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>一覧</b><span>全デジモンを世代・属性・種族・因子で絞り込み、図鑑番号や名前、エージェントランク順に並べ替えます。</span><em>476体</em></a>
+      <a class="hi-row" href="/ja/?view=coll" data-view="coll">
+        <img src="images/guide/ja/tab-coll.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>まとめ</b><span>女性型（♥）・超究極体・ロイヤルナイツ・オリンポス十二神族・七大魔王を、集団ごとに1画面へ並べます。進化前と進化条件、ゲーム内画面を一緒に見られます。</span><em>5種類</em></a>
+      <a class="hi-row" href="/ja/?view=card" data-view="card">
+        <img src="images/guide/ja/tab-card.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>パーティカード</b><span>メイン3体とサポート3体を選んで自分だけのパーティカードを作ります。ドット4コマがそのまま動く GIF か、静止画1枚で保存できます。</span><em>6体・アニメ</em></a>
+      <a class="hi-row" href="/ja/?view=skill" data-view="skill">
+        <img src="images/guide/ja/tab-skill.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>スキル</b><span>スキルごとの威力・SP・命中率・追加効果を載せ、元素や物理/魔法、役割、因子で絞り込めます。<br><b class="hi-note">スペシャルスキルのモーションを追加しました</b></span><em>833種</em></a>
+      <a class="hi-row" href="/ja/?view=pers" data-view="pers">
+        <img src="images/guide/ja/tab-pers.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>性格</b><span>性格は4つの系統に分かれます。系統ごとに共通で付くスキルと、性格ごとのスキルをまとめています。</span><em>16種類</em></a>
+      <a class="hi-row" href="/ja/?view=craft" data-view="craft">
+        <img src="images/guide/ja/tab-craft.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>製作</b><span>製作できるアイテムごとに、必要な素材と個数を一つの表で確認できます。</span><em></em></a>
+      <a class="hi-row" href="/ja/?view=mission" data-view="mission">
+        <img src="images/guide/ja/tab-mission.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>ミッション</b><span>ミッションごとの受注条件と報酬を、解放される順に並べています。</span><em>79件</em></a>
+      <a class="hi-row" href="/ja/?view=jogress" data-view="jogress">
+        <img src="images/guide/ja/tab-jogress.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>ジョグレス</b><span>2体のデジモンを合わせる進化だけを集めました。組み合わせと条件を見て、そのままグラフへ移動できます。</span><em>17件</em></a>
+      <a class="hi-row" href="/ja/?view=agent" data-view="agent">
+        <img src="images/guide/ja/tab-agent.webp" alt="" width="1000" height="468" loading="lazy" decoding="async">
+        <b>エージェント</b><span>エージェントスキルツリー全体を載せています。絆5系統の効果・コスト・前提スキルを見ながら、実際に振って試せます。</span><em>スキル208種</em></a>
+    </nav>
+  </section>
+  <section class="home-sec home-howto" id="home-howto-ja">
+    <h3>経路検索の使い方</h3>
+    <p class="sec-lead">今育てているデジモンから目標のデジモンまで何段階あるか、各段階で何が要るかをまとめて確認できます。同じ世代どうしでも使えます。アグモンからギルモンまでを例にすると、次のとおりです。</p>
+    <ol>
+      <li>
+        <a href="/ja/?from=agumon&to=guilmon" data-view="graph" data-from="agumon" data-to="guilmon"><img src="images/guide/ja/path-1.webp" alt="経路検索 手順1の画面" width="1000" height="468" loading="lazy" decoding="async"></a>
+        <b>進化ツリータブで「経路検索」を押します</b><p>上のツールバーが出発・目標の枠に変わり、出発には今見ていたデジモンが入ります。</p>
+      </li>
+      <li>
+        <a href="/ja/?from=agumon&to=guilmon" data-view="graph" data-from="agumon" data-to="guilmon"><img src="images/guide/ja/path-2.webp" alt="経路検索 手順2の画面" width="1000" height="468" loading="lazy" decoding="async"></a>
+        <b>目標の枠を押して、目当てのデジモンを選びます</b><p>名前の一部を打てば候補が出ます。出発の枠も同じ方法で変えられます。</p>
+      </li>
+      <li>
+        <a href="/ja/?from=agumon&to=guilmon" data-view="graph" data-from="agumon" data-to="guilmon"><img src="images/guide/ja/path-3.webp" alt="経路検索 手順3の画面" width="1000" height="468" loading="lazy" decoding="async"></a>
+        <b>経路が描かれます</b><p>最短ルートが段階ごとにつながり、カードにはその段階の進化条件（ランク・ステータス）が書かれています。同じ世代どうしなら、このように下の世代（コロモン）へ戻ってから進むか、上の世代（ジオグレイモン）を経由します。カードを押すと右側に詳細が開きます。</p>
+      </li>
+    </ol>
+    <p class="howto-try"><a href="/ja/?from=agumon&to=guilmon" data-view="graph" data-from="agumon" data-to="guilmon">この例を開く: アグモン → ギルモン</a></p>
+  </section>
+  <section class="home-sec home-faq" id="home-faq-ja">
+    <h3>よくある質問</h3>
+    <div class="home-seo-slot"></div>
+  </section>
+  <section class="home-sec home-tips" id="home-tips-ja">
+    <h3>ヒント</h3>
+    <p class="sec-lead">押してみるまで気づきにくい操作です。</p>
+    <ul class="tip-list">
+      <li><a class="tip-card" href="/ja/female/"><b>集団ごとのまとめ</b><p>女性型（♥）・超究極体・ロイヤルナイツ・オリンポス十二神族・七大魔王を、集団ごとに1ページへまとめました。何から進化するのか、何が必要なのか、図鑑や専用スキルの演出はどうかを並べて見られます。カードを押すとそのデジモンの進化ツリーが開きます。</p><em class="tip-go">まとめて見る</em></a></li>
+      <li><a class="tip-card" href="/ja/?view=skill&clips=1" data-view="skill" data-skclips="1"><b>スキル演出を見る</b><p>演出があるのは専用スキルだけです。下を押すと、スキルタブが専用スキルだけに絞られ、演出を開いた状態で開きます。行の右の ▶ で1つずつ畳んだり開いたりもできます。</p><em class="tip-go">まとめて見る</em></a></li>
+      <li><div class="tip-card"><b>詳細パネルの幅を変える</b><p>詳細パネルの左端をドラッグすると広がり、ゲーム内画面もその分大きくなります。ダブルクリックで既定の幅に戻り、決めた幅は記憶されます。</p></div></li>
+      <li><div class="tip-card"><b>ドットとイラスト</b><p>右上の「ドット・イラスト」でサイト内の絵をまとめて切り替えます。ドットが無いデジモンはイラストのまま表示されます。</p></div></li>
+    </ul>
+  </section>
+  <section class="home-sec home-video" id="home-video-ja">
+    <h3>公式映像「Prelude」</h3>
+    <p class="sec-lead">ゲーム本編が始まる3年前を描いた公式短編アニメーション「Prelude」です。 <a href="https://www.youtube.com/@bandainamcoentertainment" target="_blank" rel="noopener noreferrer">Bandai Namco Entertainment</a></p>
+    <div class="yt-card">
+      <a class="yt-frame" href="https://www.youtube.com/watch?v=KqBHckxV3r8" target="_blank" rel="noopener noreferrer"
+        data-yt="KqBHckxV3r8" aria-label="動画を再生: 【デジモンストーリー タイムストレンジャー】前日譚短編アニメーション『デジモンストーリー タイムストレンジャー Prelude』">
+        <img class="yt-thumb" src="https://i.ytimg.com/vi/KqBHckxV3r8/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+        <span class="yt-play" aria-hidden="true"></span>
+      </a>
+      <div class="yt-meta">
+        <b class="yt-title">【デジモンストーリー タイムストレンジャー】前日譚短編アニメーション『デジモンストーリー タイムストレンジャー Prelude』</b>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- HOME:END -->
+      </div>
+      <!-- 가격 패널 — 네 스토어의 지금 가격. 앱이 /api/prices 로 받아 채운다 (worker.js · prices.mjs).
+           줄을 누르면 그 스토어 상품 페이지로 간다. -->
+      <aside class="home-prices" id="home-prices" aria-labelledby="hp-title">
+        <h3 id="hp-title">지금 가격</h3>
+        <p id="hp-sub" class="hp-sub">Steam · Nintendo Switch · PlayStation · Xbox</p>
+        <div id="hp-body" class="hp-body">
+          <ul class="hp-links">
+            <li><a href="https://store.steampowered.com/app/1984270/" target="_blank" rel="noopener noreferrer">Steam</a></li>
+            <li><a href="https://store.nintendo.co.kr/70010000111123" target="_blank" rel="noopener noreferrer">Nintendo Switch</a></li>
+            <li><a href="https://store.playstation.com/ko-kr/concept/10011861" target="_blank" rel="noopener noreferrer">PlayStation Store</a></li>
+            <li><a href="https://www.xbox.com/ko-kr/games/store/-/9P54L8DTLC55" target="_blank" rel="noopener noreferrer">Xbox</a></li>
+          </ul>
+        </div>
+        <p id="hp-foot" class="hp-foot"></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 그래프 뷰 -->
+  <section id="graph-view" class="graph-view" hidden>
+    <div class="graph-toolbar">
+      <div id="tree-tools" class="tool-set">
+        <div class="tool-group">
+          <label class="tool-label">진화 전</label>
+          <button class="step" data-adj="up" data-delta="-1" type="button">−</button>
+          <output id="depth-up">2</output>
+          <button class="step" data-adj="up" data-delta="1" type="button">+</button>
+        </div>
+        <div class="tool-group">
+          <label class="tool-label">진화 후</label>
+          <button class="step" data-adj="down" data-delta="-1" type="button">−</button>
+          <output id="depth-down">2</output>
+          <button class="step" data-adj="down" data-delta="1" type="button">+</button>
+        </div>
+      </div>
+
+      <div id="path-tools" class="tool-set" hidden>
+        <button id="slot-from" class="slot" type="button" data-slot="from">
+          <span class="slot-lab">출발</span><span class="slot-val">—</span>
+        </button>
+        <span class="slot-arrow" aria-hidden="true">→</span>
+        <button id="slot-to" class="slot" type="button" data-slot="to">
+          <span class="slot-lab">도착</span><span class="slot-val">—</span>
+        </button>
+        <button id="path-clear" class="tool-btn" type="button">초기화</button>
+      </div>
+
+      <div class="tool-sep"></div>
+      <button id="dir-toggle" class="tool-btn" type="button" title="그래프 확장 방향 전환">↔ 가로형</button>
+      <button id="path-toggle" class="tool-btn" type="button">경로 찾기</button>
+      <label class="tool-check"><input type="checkbox" id="show-req" checked> <span id="show-req-lab">진화 조건</span></label>
+      <div class="tool-sep"></div>
+      <button id="btn-fit" class="tool-btn" type="button">화면 맞춤</button>
+      <button id="btn-reset" class="tool-btn" type="button">100%</button>
+      <span id="graph-stat" class="graph-stat"></span>
+    </div>
+
+    <div id="stage" class="stage">
+      <div id="canvas" class="canvas">
+        <svg id="edges" class="edges" aria-hidden="true"></svg>
+        <div id="nodes" class="nodes"></div>
+      </div>
+      <div id="heads" class="heads" aria-hidden="true"></div>
+      <div id="graph-zoom" class="zoom-pad">
+        <button type="button" data-grzoom="+"><svg viewBox="0 0 16 16" width="15" height="15" fill="none"
+          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path
+          d="M10.4 10.4 14 14"/><path d="M7 4.6v4.8M4.6 7h4.8"/></svg></button>
+        <button type="button" data-grzoom="0"><svg viewBox="0 0 16 16" width="15" height="15" fill="none"
+          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path
+          d="M2 5.5V2h3.5M10.5 2H14v3.5M14 10.5V14h-3.5M5.5 14H2v-3.5"/></svg></button>
+        <button type="button" data-grzoom="-"><svg viewBox="0 0 16 16" width="15" height="15" fill="none"
+          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path
+          d="M10.4 10.4 14 14"/><path d="M4.6 7h4.8"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 목록 뷰 -->
+  <section id="list-view" class="list-view" hidden>
+    <div class="filters">
+      <div class="filter-row"><span class="filter-name">세대</span><div id="f-gen" class="chips"></div></div>
+      <div class="filter-row"><span class="filter-name">속성</span><div id="f-attr" class="chips"></div></div>
+      <div class="filter-row"><span class="filter-name">종족</span>
+        <div class="chips">
+          <select id="f-type" class="type-select" aria-label="종족 필터"></select>
+          <select id="f-trait" class="type-select" aria-label="인자 필터"></select>
+          <select id="f-belong" class="type-select" aria-label="소속 필터"></select>
+          <select id="f-area" class="type-select" aria-label="출현 장소 필터"></select>
+          <button id="f-heart" class="chip chip-heart" type="button" title="♥ 표시된 디지몬만">♥</button>
+          <button id="f-ride" class="chip chip-ride" type="button" title="디지라이드 가능한 디지몬만">🐎</button>
+        </div>
+      </div>
+      <div class="filter-row"><span class="filter-name">크기</span>
+        <div class="chips" id="f-size">
+          <button class="chip" data-size="s" type="button">작게</button>
+          <button class="chip active" data-size="m" type="button">보통</button>
+          <button class="chip" data-size="l" type="button">크게</button>
+        </div>
+      </div>
+      <div class="filter-row"><span class="filter-name">정렬</span>
+        <div class="chips">
+          <button class="chip active" data-sort="gen" type="button">세대 · 이름</button>
+          <button class="chip" data-sort="no" type="button">도감 번호</button>
+          <button class="chip" data-sort="name" type="button">이름</button>
+          <button class="chip" data-sort="rank" type="button">에이전트 랭크</button>
+        </div>
+      </div>
+    </div>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <!-- 모아 보기 뷰 — 여성형·초궁극체·로얄 나이츠 같은 무리를 한 화면에 -->
+  <section id="coll-view" class="coll-view" hidden></section>
+
+  <!-- 파티 카드 — 고른 여섯 마리를 도트 그림 한 장으로 굽는다 (app.js renderCard) -->
+  <section id="card-view" class="card-view" hidden></section>
+
+  <!-- 스킬 뷰 -->
+  <section id="skill-view" class="skill-view" hidden>
+    <div class="filters">
+      <div class="filter-row">
+        <span class="filter-name">검색</span>
+        <div class="sk-search">
+          <input id="skill-q" type="search" placeholder="기술명 · 효과 · 배우는 디지몬 이름" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="chips sk-mode">
+          <button class="chip active" data-skmode="brief" type="button">간략히</button>
+          <button class="chip" data-skmode="full" type="button">자세히</button>
+        </div>
+        <div class="chips">
+          <button class="chip" data-skshot="1" type="button" aria-pressed="false"
+                  title="시전 장면이 있는 기술에 그 장면을 함께 보입니다 (장면은 스페셜 스킬에만 있습니다)">스킬샷 (스페셜 스킬)</button>
+          <button class="chip chip-heart" data-skheart="1" type="button" aria-pressed="false"
+                  title="♥ 표시된 디지몬이 익히는 기술만">♥</button>
+        </div>
+        <span id="skill-count" class="graph-stat"></span>
+      </div>
+      <div class="filter-row"><span class="filter-name">분류</span><div id="f-skcat" class="chips"></div></div>
+      <div class="filter-row"><span class="filter-name">속성</span><div id="f-skelem" class="chips"></div></div>
+      <div class="filter-row"><span class="filter-name">효과</span><div id="f-skrole" class="chips"></div></div>
+      <div class="filter-row"><span class="filter-name">정렬</span><div id="f-sksort" class="chips"></div></div>
+      <!-- 타입·부가·인자는 자주 쓰지 않아 접어 둔다 (걸려 있으면 버튼에 개수가 뜬다) -->
+      <div class="filter-row">
+        <span class="filter-pad" aria-hidden="true"></span>
+        <div class="chips">
+          <button id="sk-more" class="chip chip-more" type="button" aria-expanded="false" aria-controls="sk-more-box">
+            <span class="more-label">상세 필터</span><span class="more-cnt" hidden></span><span class="more-caret" aria-hidden="true">▾</span>
+          </button>
+        </div>
+      </div>
+      <div id="sk-more-box" class="filter-more" hidden>
+        <div class="filter-row"><span class="filter-name">타입</span><div id="f-sktype" class="chips"></div></div>
+        <div class="filter-row"><span class="filter-name">부가</span><div id="f-skfx" class="chips"></div></div>
+        <div class="filter-row"><span class="filter-name">인자</span><div id="f-skfac" class="chips"></div></div>
+      </div>
+    </div>
+    <div id="skill-list" class="skill-list"></div>
+  </section>
+
+  <!-- 성격 뷰 -->
+  <section id="pers-view" class="pers-view" hidden>
+    <p id="pers-hint" class="pers-hint"></p>
+    <div id="pers-chart" class="pers-chart-wrap"></div>
+    <div id="pers-grid" class="pers-grid"></div>
+  </section>
+
+  <!-- 아이템 제작법 뷰 -->
+  <section id="craft-view" class="craft-view" hidden></section>
+
+  <!-- 사이드 미션 뷰 -->
+  <section id="mission-view" class="mission-view" hidden></section>
+
+  <!-- 조그레스·특수 진화 모아보기 -->
+  <section id="jogress-view" class="jogress-view" hidden></section>
+
+  <!-- 에이전트 스킬 뷰 (스킬 트리 · 목록 · 시뮬레이션 · 습득 효과) -->
+  <section id="agent-view" class="agent-view" hidden></section>
+
+  <!-- 요청 게시판 — 데이터 오류 제보·기능 요청. /api/board 가 있을 때만 열린다 -->
+  <section id="board-view" class="board-view" hidden aria-hidden="true"></section>
+
+  <!-- 상세 패널 — 왼쪽 가장자리를 끌면 폭이 바뀐다 (앱이 --detail-w 를 고쳐 쓴다).
+       진화 트리 화면에서만 열리므로 처음에는 닫아 둔다 — 열어 두면 앱이 뜨는 순간 닫히면서
+       첫 화면(홈)이 440px 만큼 넓어지며 통째로 흔들린다 (CLS) -->
+  <div id="detail-resize" class="d-resize" role="separator" aria-orientation="vertical"
+       tabindex="0" aria-label="상세 패널 폭 조절" title="끌어서 폭 조절 · 두 번 누르면 기본값" hidden></div>
+  <aside id="detail" class="detail" aria-live="polite" hidden></aside>
+</main>
+
+<!-- SEO:START -->
+<!-- build-pages.mjs 가 생성 — 직접 고치지 말고 빌더의 HOME/homeFaq 를 고칠 것 -->
+<details class="seo-home" data-seo-lang="ko" lang="ko" hidden>
+  <summary>사이트 소개 · 세대별 디지몬 · 자주 묻는 질문</summary>
+  <div class="seo-body">
+  <h2>디지몬 타임 스트레인저 진화 트리</h2>
+  <p>디지몬 스토리 타임 스트레인저(디지몬 타임스트레인저)에 등장하는 디지몬 476마리의 진화 관계를 한 장의 그래프로 이어 놓은 비공식 팬 사이트입니다. 디지몬을 고르면 진화 전·진화 후가 단계별로 펼쳐지고, 두 디지몬 사이를 잇는 진화 경로도 찾을 수 있습니다.</p>
+  <p>진화 조건은 대부분 에이전트 랭크와 능력치 요구치로 정해집니다. 최대 HP·공격력·방어력·지력·정신·민첩·최대 SP 가운데 한둘이 일정 수치를 넘어야 하고, 일부 디지몬은 「용맹의 유대」 같은 에이전트 스킬 레벨이나 재능까지 요구합니다. 이 사이트는 476마리분의 진화 조건을 디지몬별 문서로 정리해 두었습니다.</p>
+
+  <h3>세대별 디지몬</h3>
+  <div class="seo-gens">
+<div class="seo-gen">
+      <h4 style="color:var(--g1)">유년기Ⅰ <span class="cnt">7</span></h4>
+      <ul><li><a href="/d/kuramon/">쿠라몬</a></li><li><a href="/d/choromon/">뽈뽈몬</a></li><li><a href="/d/dodomon/">도도몬</a></li><li><a href="/d/pabumon/">뽀글몬</a></li><li><a href="/d/punimon/">푸니몬</a></li><li><a href="/d/botamon/">깜몬</a></li><li><a href="/d/poyomon/">포요몬</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g2)">유년기Ⅱ <span class="cnt">13</span></h4>
+      <ul><li><a href="/d/kapurimon/">카프리몬</a></li><li><a href="/d/koromon/">코로몬</a></li><li><a href="/d/tanemon/">시드몬</a></li><li><a href="/d/tsunomon/">뿔몬</a></li><li><a href="/d/tsumemon/">츠메몬</a></li><li><a href="/d/tokomon/">토코몬</a></li><li><a href="/d/dorimon/">도리몬</a></li><li><a href="/d/nyaromon/">야옹몬</a></li><li><a href="/d/pagumon/">퍼그몬</a></li><li><a href="/d/yokomon/">어니몬</a></li><li><a href="/d/bukamon/">둥실몬</a></li><li><a href="/d/motimon/">모티몬</a></li><li><a href="/d/wanyamon/">와냐몬</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g3)">성장기 <span class="cnt">63</span></h4>
+      <ul><li><a href="/d/agumon/">아구몬</a></li><li><a href="/d/kudamon/">쿠다몬</a></li><li><a href="/d/coronamon/">코로나몬</a></li><li><a href="/d/zubamon/">즈바몬</a></li><li><a href="/d/salamon/">플롯트몬</a></li><li><a href="/d/crabmon/">크랩몬</a></li><li><a href="/d/gabumon/">파피몬</a></li><li><a href="/d/kamemon/">카메몬</a></li><li><a href="/d/gotsumon/">울퉁몬</a></li><li><a href="/d/dracomon/">드라코몬</a></li><li><a href="/d/dorumon/">도루몬</a></li><li><a href="/d/palmon/">팔몬</a></li><li><a href="/d/lunamon/">루나몬</a></li><li><a href="/d/lopmon/">로프몬</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g4)">성숙기 <span class="cnt">100</span></h4>
+      <ul><li><a href="/d/ikkakumon/">원뿔몬</a></li><li><a href="/d/airdramon/">에어드라몬</a></li><li><a href="/d/garurumon/">가루몬</a></li><li><a href="/d/gatomon/">가트몬</a></li><li><a href="/d/birdramon/">버드라몬</a></li><li><a href="/d/mojyamon/">모털몬</a></li><li><a href="/d/frigimon/">프리지몬</a></li><li><a href="/d/sunflowmon/">해바라기몬</a></li><li><a href="/d/seadramon/">시드라몬</a></li><li><a href="/d/coelamon/">실리컨몬</a></li><li><a href="/d/sangloupmon/">상굴몬</a></li><li><a href="/d/devimon/">데블몬</a></li><li><a href="/d/deltamon/">델타몬</a></li><li><a href="/d/raremon/">레어몬</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g-armor)">아머체 <span class="cnt">10</span></h4>
+      <ul><li><a href="/d/submarimon/">잠수몬</a></li><li><a href="/d/shurimon/">수리몬</a></li><li><a href="/d/digmon/">디그몬</a></li><li><a href="/d/nefertimon/">네페르티몬</a></li><li><a href="/d/flamedramon/">화염드라몬</a></li><li><a href="/d/pegasusmon/">페가수스몬</a></li><li><a href="/d/halsemon/">호루스몬</a></li><li><a href="/d/lighdramon/">번개드라몬</a></li><li><a href="/d/rapidmon-armor/">래피드몬(아머체)</a></li><li><a href="/d/magnamon/">매그너몬</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g-hybrid)">하이브리드체 <span class="cnt">11</span></h4>
+      <ul><li><a href="/d/agunimon/">아그니몬</a></li><li><a href="/d/lobomon/">볼프몬</a></li><li><a href="/d/lanamon/">라나몬</a></li><li><a href="/d/burninggreymon/">브리트라몬</a></li><li><a href="/d/calmaramon/">카르마라몬</a></li><li><a href="/d/kendogarurumon/">가름몬</a></li><li><a href="/d/aldamon/">아루다몬</a></li><li><a href="/d/beowolfmon/">베오울프몬</a></li><li><a href="/d/emperorgreymon/">카이젤그레이몬</a></li><li><a href="/d/magnagarurumon/">매그너가루몬</a></li><li><a href="/d/magnagarurumon-detached/">매그너가루몬(분리)</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g5)">완전체 <span class="cnt">114</span></h4>
+      <ul><li><a href="/d/angewomon/">엔젤우몬</a></li><li><a href="/d/garudamon/">가루다몬</a></li><li><a href="/d/grapleomon/">아이언레오몬</a></li><li><a href="/d/grademon/">그레이드몬</a></li><li><a href="/d/iceleomon/">화이트레오몬</a></li><li><a href="/d/butenmon/">부텐몬</a></li><li><a href="/d/whamon/">고래몬</a></li><li><a href="/d/magnaangemon/">홀리엔젤몬</a></li><li><a href="/d/rizegreymon/">라이즈그레이몬</a></li><li><a href="/d/kimeramon/">키메라몬</a></li><li><a href="/d/crescemon/">크레세몬</a></li><li><a href="/d/superstarmon/">슈퍼스타몬</a></li><li><a href="/d/saviorhuckmon/">세이버헉몬</a></li><li><a href="/d/volcanomon/">볼케몬</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g6)">궁극체 <span class="cnt">128</span></h4>
+      <ul><li><a href="/d/varodurumon/">발두르몬</a></li><li><a href="/d/ouryumon/">오류우몬</a></li><li><a href="/d/cherubimon-black/">케루비몬(악)</a></li><li><a href="/d/goldramon/">갓드라몬</a></li><li><a href="/d/skullmammothmon/">스컬맘몬</a></li><li><a href="/d/hiandromon/">하이안드로몬</a></li><li><a href="/d/bancholeomon/">반쵸레오몬</a></li><li><a href="/d/jupitermon/">유피테르몬</a></li><li><a href="/d/ravemon/">레이브몬</a></li><li><a href="/d/saberleomon/">샤벨레오몬</a></li><li><a href="/d/pilevolcanomon/">파일볼케몬</a></li><li><a href="/d/princemamemon/">프린스콩알몬</a></li><li><a href="/d/rosemon/">로제몬</a></li><li><a href="/d/metalgarurumon-black/">메탈가루몬(흑)</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g7)">초궁극체 <span class="cnt">28</span></h4>
+      <ul><li><a href="/d/alphamon-ouryuken/">알파몬: 왕룡검</a></li><li><a href="/d/craniamon-enbarrmon/">크레니엄몬+안바르몬</a></li><li><a href="/d/imperialdramon-pm/">황제드라몬 PM</a></li><li><a href="/d/omnimon/">오메가몬</a></li><li><a href="/d/omnimon-zwart/">오메가몬 즈왈트</a></li><li><a href="/d/chaosmon/">카오스몬</a></li><li><a href="/d/chaosmon-valdur-arm/">카오스몬: 발두르 암</a></li><li><a href="/d/gracenovamon/">그레이스노바몬</a></li><li><a href="/d/shinegreymon-bm/">샤인그레이몬 BM</a></li><li><a href="/d/susanomon/">스사노오몬</a></li><li><a href="/d/jupitermon-wm/">유피테르몬 WM</a></li><li><a href="/d/examon/">엑자몬</a></li><li><a href="/d/titamon-skullbaluchimon/">타이타몬+스컬벌키몬</a></li><li><a href="/d/omnimon-alter-s/">오메가몬 Alter-S</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g7)">초궁극체Ⅱ <span class="cnt">2</span></h4>
+      <ul><li><a href="/d/omnimon-zwart-defeat/">오메가몬 즈왈트 DEFEAT</a></li><li><a href="/d/omnimon-mm/">오메가몬 MM</a></li></ul>
+    </div>
+  </div>
+  <p class="seo-more"><a href="/d/">476마리 전체 보기 →</a></p>
+
+  <h3>해설</h3>
+  <ul class="seo-guides">
+    <li><a href="/guide/evolution-requirements/">진화 조건 458건의 네 가지 규칙</a></li>
+    <li><a href="/guide/mega-plus-routes/">초궁극체 30마리로 가는 길</a></li>
+    <li><a href="/guide/jogress-personalities/">조그레스 소재는 초기 성격 그대로 쓰면 된다</a></li>
+    <li><a href="/guide/bond-skills/">유대 스킬을 요구하는 디지몬 11마리</a></li>
+    <li><a href="/guide/habitats/">지역 47곳의 야생 디지몬 서식지</a></li>
+    <li><a href="/guide/affinities/">속성 · 원소 상성표로 본 약점 분포</a></li>
+    <li><a href="/guide/personalities/">성격 16가지와 초기 성격 분포</a></li>
+    <li><a href="/guide/evolution-branches/">성숙기를 고르면 궁극체 후보가 줄어든다</a></li>
+    <li><a href="/guide/stat-focus-builds/">능력치 몰아 키우기</a></li>
+    <li><a href="/guide/wild-catch-reach/">야생에서 잡은 디지몬은 어디까지 가나</a></li>
+    <li><a href="/guide/attribute-shifts/">진화와 속성 변화</a></li>
+    <li><a href="/guide/signature-skills/">전용 기술 위력과 SP 효율</a></li>
+    <li><a href="/guide/armor-hybrid/">아머체와 하이브리드체는 능력치 없이 진화한다</a></li>
+    <li><a href="/guide/dlc-mode-change/">DLC 디지몬과 모드 체인지로 달라지는 것</a></li>
+  </ul>
+
+  <h3>자주 묻는 질문</h3>
+  <dl class="seo-faq">
+      <dt><a href="/?view=graph">디지몬 타임 스트레인저의 진화 조건은 어떻게 정해지나요?</a></dt><dd>대부분 에이전트 랭크와 능력치로 정해집니다. 476마리 중 453마리에 랭크 조건이 있고, 요구 랭크는 진화한 뒤의 세대를 따라갑니다(유년기Ⅱ 1 · 성장기 1 · 성숙기 3 · 아머체 3 · 하이브리드체 3 · 완전체 5 · 궁극체 7 · 초궁극체 8 · 초궁극체Ⅱ 8). 이 틀에서 벗어나는 21마리는 거의 스토리·이벤트 디지몬입니다. 능력치는 최대 HP·공격력·방어력·지력·정신·민첩·최대 SP 가운데서 요구되고, 몇몇은 에이전트 스킬 레벨이나 재능 수치도 봅니다.<a class="faq-go" href="/?view=graph">그래프 열기</a></dd>
+      <dt><a href="/?view=graph">한 디지몬이 여러 갈래로 진화하나요?</a></dt><dd>대부분 갈래가 있습니다. 가장 많이 갈라지는 코로몬은 6종으로 진화하고, 디지몬 문서의 「진화 후」에 갈래가 전부 나옵니다. <a class="faq-go" href="/?view=graph">그래프 열기</a></dd>
+      <dt><a href="/?view=list">세대는 몇 단계인가요?</a></dt><dd>10단계입니다: 유년기Ⅰ · 유년기Ⅱ · 성장기 · 성숙기 · 아머체 · 하이브리드체 · 완전체 · 궁극체 · 초궁극체 · 초궁극체Ⅱ. <a class="faq-go" href="/?view=list">목록에서 세대별로 걸러 보기</a></dd>
+      <dt><a href="/?view=skill">적 전체를 치는 기술 중 위력이 가장 높은 것은?</a></dt><dd>적 전체 기술 262종 가운데 아토믹 블래스터(위력 100)가 가장 셉니다. 스킬 탭에서 대상으로 거르면 나머지도 비교됩니다. <a class="faq-go" href="/?view=skill">스킬 탭 열기</a></dd>
+      <dt><a href="/?view=craft">캡슐 재료는 어디서 구하나요?</a></dt><dd>제작 탭에 캡슐을 포함한 제작 아이템마다 재료와 수량이 있고, 재료 101종마다 필드 채집 장소나 교환소 같은 획득처를 적어 두었습니다. <a class="faq-go" href="/?view=craft">제작 탭 열기</a></dd>
+  </dl>
+  </div>
+</details>
+<details class="seo-home" data-seo-lang="en" lang="en" hidden>
+  <summary>About this site · Digimon by stage · FAQ</summary>
+  <div class="seo-body">
+  <h2>Digimon Time Stranger Evolution Tree</h2>
+  <p>An unofficial fan site that maps how all 476 Digimon in Digimon Story: Time Stranger evolve into one another. Pick a Digimon to expand its prior and next evolutions step by step, or search for the evolution path between any two Digimon.</p>
+  <p>Most evolutions are gated by two things: your Agent Rank and a stat threshold. One or two of Max HP, ATK, DEF, INT, SPI, AGI and Max SP must reach a set value, and a few Digimon also require an Agent Skill level such as &quot;Bond of Valor&quot; or a Talent value. Requirements for 476 Digimon are written out on their own pages here.</p>
+
+  <h3>Digimon by Stage</h3>
+  <div class="seo-gens">
+<div class="seo-gen">
+      <h4 style="color:var(--g1)">In-Training I <span class="cnt">7</span></h4>
+      <ul><li><a href="/en/d/kuramon/">Kuramon</a></li><li><a href="/en/d/choromon/">Choromon</a></li><li><a href="/en/d/dodomon/">Dodomon</a></li><li><a href="/en/d/pabumon/">Pabumon</a></li><li><a href="/en/d/punimon/">Punimon</a></li><li><a href="/en/d/botamon/">Botamon</a></li><li><a href="/en/d/poyomon/">Poyomon</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g2)">In-Training II <span class="cnt">13</span></h4>
+      <ul><li><a href="/en/d/kapurimon/">Kapurimon</a></li><li><a href="/en/d/koromon/">Koromon</a></li><li><a href="/en/d/tanemon/">Tanemon</a></li><li><a href="/en/d/tsunomon/">Tsunomon</a></li><li><a href="/en/d/tsumemon/">Tsumemon</a></li><li><a href="/en/d/tokomon/">Tokomon</a></li><li><a href="/en/d/dorimon/">Dorimon</a></li><li><a href="/en/d/nyaromon/">Nyaromon</a></li><li><a href="/en/d/pagumon/">Pagumon</a></li><li><a href="/en/d/yokomon/">Yokomon</a></li><li><a href="/en/d/bukamon/">Bukamon</a></li><li><a href="/en/d/motimon/">Motimon</a></li><li><a href="/en/d/wanyamon/">Wanyamon</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g3)">Rookie <span class="cnt">63</span></h4>
+      <ul><li><a href="/en/d/agumon/">Agumon</a></li><li><a href="/en/d/kudamon/">Kudamon</a></li><li><a href="/en/d/coronamon/">Coronamon</a></li><li><a href="/en/d/zubamon/">Zubamon</a></li><li><a href="/en/d/salamon/">Salamon</a></li><li><a href="/en/d/crabmon/">Crabmon</a></li><li><a href="/en/d/gabumon/">Gabumon</a></li><li><a href="/en/d/kamemon/">Kamemon</a></li><li><a href="/en/d/gotsumon/">Gotsumon</a></li><li><a href="/en/d/dracomon/">Dracomon</a></li><li><a href="/en/d/dorumon/">Dorumon</a></li><li><a href="/en/d/palmon/">Palmon</a></li><li><a href="/en/d/lunamon/">Lunamon</a></li><li><a href="/en/d/lopmon/">Lopmon</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g4)">Champion <span class="cnt">100</span></h4>
+      <ul><li><a href="/en/d/ikkakumon/">Ikkakumon</a></li><li><a href="/en/d/airdramon/">Airdramon</a></li><li><a href="/en/d/garurumon/">Garurumon</a></li><li><a href="/en/d/gatomon/">Gatomon</a></li><li><a href="/en/d/birdramon/">Birdramon</a></li><li><a href="/en/d/mojyamon/">Mojyamon</a></li><li><a href="/en/d/frigimon/">Frigimon</a></li><li><a href="/en/d/sunflowmon/">Sunflowmon</a></li><li><a href="/en/d/seadramon/">Seadramon</a></li><li><a href="/en/d/coelamon/">Coelamon</a></li><li><a href="/en/d/sangloupmon/">Sangloupmon</a></li><li><a href="/en/d/devimon/">Devimon</a></li><li><a href="/en/d/deltamon/">Deltamon</a></li><li><a href="/en/d/raremon/">Raremon</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g-armor)">Armor <span class="cnt">10</span></h4>
+      <ul><li><a href="/en/d/submarimon/">Submarimon</a></li><li><a href="/en/d/shurimon/">Shurimon</a></li><li><a href="/en/d/digmon/">Digmon</a></li><li><a href="/en/d/nefertimon/">Nefertimon</a></li><li><a href="/en/d/flamedramon/">Flamedramon</a></li><li><a href="/en/d/pegasusmon/">Pegasusmon</a></li><li><a href="/en/d/halsemon/">Halsemon</a></li><li><a href="/en/d/lighdramon/">Lighdramon</a></li><li><a href="/en/d/rapidmon-armor/">Rapidmon (Armor)</a></li><li><a href="/en/d/magnamon/">Magnamon</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g-hybrid)">Hybrid <span class="cnt">11</span></h4>
+      <ul><li><a href="/en/d/agunimon/">Agunimon</a></li><li><a href="/en/d/lobomon/">Lobomon</a></li><li><a href="/en/d/lanamon/">Lanamon</a></li><li><a href="/en/d/burninggreymon/">BurningGreymon</a></li><li><a href="/en/d/calmaramon/">Calmaramon</a></li><li><a href="/en/d/kendogarurumon/">KendoGarurumon</a></li><li><a href="/en/d/aldamon/">Aldamon</a></li><li><a href="/en/d/beowolfmon/">Beowolfmon</a></li><li><a href="/en/d/emperorgreymon/">EmperorGreymon</a></li><li><a href="/en/d/magnagarurumon/">MagnaGarurumon</a></li><li><a href="/en/d/magnagarurumon-detached/">MagnaGarurumon (Detached)</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g5)">Ultimate <span class="cnt">114</span></h4>
+      <ul><li><a href="/en/d/angewomon/">Angewomon</a></li><li><a href="/en/d/garudamon/">Garudamon</a></li><li><a href="/en/d/grapleomon/">GrapLeomon</a></li><li><a href="/en/d/grademon/">Grademon</a></li><li><a href="/en/d/iceleomon/">IceLeomon</a></li><li><a href="/en/d/butenmon/">Butenmon</a></li><li><a href="/en/d/whamon/">Whamon</a></li><li><a href="/en/d/magnaangemon/">MagnaAngemon</a></li><li><a href="/en/d/rizegreymon/">RizeGreymon</a></li><li><a href="/en/d/kimeramon/">Kimeramon</a></li><li><a href="/en/d/crescemon/">Crescemon</a></li><li><a href="/en/d/superstarmon/">SuperStarmon</a></li><li><a href="/en/d/saviorhuckmon/">SaviorHuckmon</a></li><li><a href="/en/d/volcanomon/">Volcanomon</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g6)">Mega <span class="cnt">128</span></h4>
+      <ul><li><a href="/en/d/varodurumon/">Varodurumon</a></li><li><a href="/en/d/ouryumon/">Ouryumon</a></li><li><a href="/en/d/cherubimon-black/">Cherubimon (Black)</a></li><li><a href="/en/d/goldramon/">Goldramon</a></li><li><a href="/en/d/skullmammothmon/">SkullMammothmon</a></li><li><a href="/en/d/hiandromon/">HiAndromon</a></li><li><a href="/en/d/bancholeomon/">BanchoLeomon</a></li><li><a href="/en/d/jupitermon/">Jupitermon</a></li><li><a href="/en/d/ravemon/">Ravemon</a></li><li><a href="/en/d/saberleomon/">SaberLeomon</a></li><li><a href="/en/d/pilevolcanomon/">PileVolcanomon</a></li><li><a href="/en/d/princemamemon/">PrinceMamemon</a></li><li><a href="/en/d/rosemon/">Rosemon</a></li><li><a href="/en/d/metalgarurumon-black/">MetalGarurumon (Black)</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g7)">Mega+ <span class="cnt">28</span></h4>
+      <ul><li><a href="/en/d/alphamon-ouryuken/">Alphamon: Ouryuken</a></li><li><a href="/en/d/craniamon-enbarrmon/">Craniamon + Enbarrmon</a></li><li><a href="/en/d/imperialdramon-pm/">Imperialdramon PM</a></li><li><a href="/en/d/omnimon/">Omnimon</a></li><li><a href="/en/d/omnimon-zwart/">Omnimon Zwart</a></li><li><a href="/en/d/chaosmon/">Chaosmon</a></li><li><a href="/en/d/chaosmon-valdur-arm/">Chaosmon: Valdur Arm</a></li><li><a href="/en/d/gracenovamon/">GraceNovamon</a></li><li><a href="/en/d/shinegreymon-bm/">ShineGreymon BM</a></li><li><a href="/en/d/susanomon/">Susanomon</a></li><li><a href="/en/d/jupitermon-wm/">Jupitermon WM</a></li><li><a href="/en/d/examon/">Examon</a></li><li><a href="/en/d/titamon-skullbaluchimon/">Titamon + SkullBaluchimon</a></li><li><a href="/en/d/omnimon-alter-s/">Omnimon Alter-S</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g7)">Mega+ Ⅱ <span class="cnt">2</span></h4>
+      <ul><li><a href="/en/d/omnimon-zwart-defeat/">Omnimon Zwart Defeat</a></li><li><a href="/en/d/omnimon-mm/">Omnimon MM</a></li></ul>
+    </div>
+  </div>
+  <p class="seo-more"><a href="/en/d/">See all 476 →</a></p>
+
+  <h3>Guides</h3>
+  <ul class="seo-guides">
+    <li><a href="/en/guide/evolution-requirements/">Evolution requirements</a></li>
+    <li><a href="/en/guide/mega-plus-routes/">Mega+ Digimon</a></li>
+    <li><a href="/en/guide/jogress-personalities/">Jogress Digimon</a></li>
+    <li><a href="/en/guide/bond-skills/">Evolution by agent skills</a></li>
+    <li><a href="/en/guide/habitats/">Digimon habitats</a></li>
+    <li><a href="/en/guide/affinities/">Attribute and element affinities</a></li>
+    <li><a href="/en/guide/personalities/">Personalities</a></li>
+    <li><a href="/en/guide/evolution-branches/">Evolution branches</a></li>
+    <li><a href="/en/guide/stat-focus-builds/">Stat-focus builds</a></li>
+    <li><a href="/en/guide/wild-catch-reach/">How far a wild catch can evolve</a></li>
+    <li><a href="/en/guide/attribute-shifts/">Attribute changes through evolution</a></li>
+    <li><a href="/en/guide/signature-skills/">Signature skill power and SP efficiency</a></li>
+    <li><a href="/en/guide/armor-hybrid/">Armor and Hybrid Digimon</a></li>
+    <li><a href="/en/guide/dlc-mode-change/">DLC Digimon and mode changes</a></li>
+  </ul>
+
+  <h3>Frequently Asked Questions</h3>
+  <dl class="seo-faq">
+      <dt><a href="/en/?view=graph">How are evolution requirements decided in Digimon Time Stranger?</a></dt><dd>Two things, mostly: Agent Rank and stat thresholds. 453 of the 476 Digimon carry an Agent Rank requirement, and the rank is set by the stage you evolve into: In-Training II 1 · Rookie 1 · Champion 3 · Armor 3 · Hybrid 3 · Ultimate 5 · Mega 7 · Mega+ 8 · Mega+ Ⅱ 8 (21 Digimon sit outside that pattern, almost all of them story or event forms). The stat gates draw from Max HP, ATK, DEF, INT, SPI, AGI and Max SP, and a small number also ask for an Agent Skill level or a Talent value.<a class="faq-go" href="/en/?view=graph">Open the graph</a></dd>
+      <dt><a href="/en/?view=graph">Can one Digimon evolve into several different Digimon?</a></dt><dd>Most do. Koromon has the widest split at 6 possible evolutions, and every page lists all of its branches under "Evolves into". <a class="faq-go" href="/en/?view=graph">Open the graph</a></dd>
+      <dt><a href="/en/?view=list">How many evolution stages are there?</a></dt><dd>10: In-Training I, In-Training II, Rookie, Champion, Armor, Hybrid, Ultimate, Mega, Mega+, Mega+ Ⅱ. <a class="faq-go" href="/en/?view=list">Filter the list by stage</a></dd>
+      <dt><a href="/en/?view=skill">Which attack that hits every enemy has the highest power?</a></dt><dd>262 skills hit every enemy, and Atomic Blaster is the strongest of them at 100 power. Filter by target on the skill tab to compare the rest. <a class="faq-go" href="/en/?view=skill">Open the skill tab</a></dd>
+      <dt><a href="/en/?view=craft">Where do I get Capsule materials?</a></dt><dd>The craft tab lists every craftable item, Capsules included, with its materials and quantities, and each of the 101 materials shows where it is gathered or traded for. <a class="faq-go" href="/en/?view=craft">Open the craft tab</a></dd>
+  </dl>
+  </div>
+</details>
+<details class="seo-home" data-seo-lang="ja" lang="ja" hidden>
+  <summary>サイト紹介・世代別デジモン・よくある質問</summary>
+  <div class="seo-body">
+  <h2>デジモン タイムストレンジャー 進化ツリー</h2>
+  <p>デジモンストーリー タイムストレンジャー（デジモン タイムストレンジャー）に登場する全476体の進化関係を一枚のグラフにまとめた非公式ファンサイトです。デジモンを選ぶと進化前・進化後が段階的に展開し、2体をつなぐ進化ルートも検索できます。</p>
+  <p>進化条件の多くはエージェントランクとステータス要求値で決まります。最大HP・攻撃力・防御力・知力・精神・敏捷・最大SPのいずれかが一定値を超える必要があり、一部のデジモンは「勇猛の絆」などのエージェントスキルのレベルや才能も要求します。当サイトでは476体分の進化条件をデジモンごとのページにまとめています。</p>
+
+  <h3>世代別デジモン</h3>
+  <div class="seo-gens">
+<div class="seo-gen">
+      <h4 style="color:var(--g1)">幼年期Ⅰ <span class="cnt">7</span></h4>
+      <ul><li><a href="/ja/d/kuramon/">クラモン</a></li><li><a href="/ja/d/choromon/">チョロモン</a></li><li><a href="/ja/d/dodomon/">ドドモン</a></li><li><a href="/ja/d/pabumon/">バブモン</a></li><li><a href="/ja/d/punimon/">プニモン</a></li><li><a href="/ja/d/botamon/">ボタモン</a></li><li><a href="/ja/d/poyomon/">ポヨモン</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g2)">幼年期Ⅱ <span class="cnt">13</span></h4>
+      <ul><li><a href="/ja/d/kapurimon/">カプリモン</a></li><li><a href="/ja/d/koromon/">コロモン</a></li><li><a href="/ja/d/tanemon/">タネモン</a></li><li><a href="/ja/d/tsunomon/">ツノモン</a></li><li><a href="/ja/d/tsumemon/">ツメモン</a></li><li><a href="/ja/d/tokomon/">トコモン</a></li><li><a href="/ja/d/dorimon/">ドリモン</a></li><li><a href="/ja/d/nyaromon/">ニャロモン</a></li><li><a href="/ja/d/pagumon/">パグモン</a></li><li><a href="/ja/d/yokomon/">ピョコモン</a></li><li><a href="/ja/d/bukamon/">プカモン</a></li><li><a href="/ja/d/motimon/">モチモン</a></li><li><a href="/ja/d/wanyamon/">ワニャモン</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g3)">成長期 <span class="cnt">63</span></h4>
+      <ul><li><a href="/ja/d/agumon/">アグモン</a></li><li><a href="/ja/d/kudamon/">クダモン</a></li><li><a href="/ja/d/coronamon/">コロナモン</a></li><li><a href="/ja/d/zubamon/">ズバモン</a></li><li><a href="/ja/d/salamon/">プロットモン</a></li><li><a href="/ja/d/crabmon/">ガニモン</a></li><li><a href="/ja/d/gabumon/">ガブモン</a></li><li><a href="/ja/d/kamemon/">カメモン</a></li><li><a href="/ja/d/gotsumon/">ゴツモン</a></li><li><a href="/ja/d/dracomon/">ドラコモン</a></li><li><a href="/ja/d/dorumon/">ドルモン</a></li><li><a href="/ja/d/palmon/">パルモン</a></li><li><a href="/ja/d/lunamon/">ルナモン</a></li><li><a href="/ja/d/lopmon/">ロップモン</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g4)">成熟期 <span class="cnt">100</span></h4>
+      <ul><li><a href="/ja/d/ikkakumon/">イッカクモン</a></li><li><a href="/ja/d/airdramon/">エアドラモン</a></li><li><a href="/ja/d/garurumon/">ガルルモン</a></li><li><a href="/ja/d/gatomon/">テイルモン</a></li><li><a href="/ja/d/birdramon/">バードラモン</a></li><li><a href="/ja/d/mojyamon/">モジャモン</a></li><li><a href="/ja/d/frigimon/">ユキダルモン</a></li><li><a href="/ja/d/sunflowmon/">サンフラウモン</a></li><li><a href="/ja/d/seadramon/">シードラモン</a></li><li><a href="/ja/d/coelamon/">シーラモン</a></li><li><a href="/ja/d/sangloupmon/">サングルゥモン</a></li><li><a href="/ja/d/devimon/">デビモン</a></li><li><a href="/ja/d/deltamon/">デルタモン</a></li><li><a href="/ja/d/raremon/">レアモン</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g-armor)">アーマー体 <span class="cnt">10</span></h4>
+      <ul><li><a href="/ja/d/submarimon/">サブマリモン</a></li><li><a href="/ja/d/shurimon/">シュリモン</a></li><li><a href="/ja/d/digmon/">ディグモン</a></li><li><a href="/ja/d/nefertimon/">ネフェルティモン</a></li><li><a href="/ja/d/flamedramon/">フレイドラモン</a></li><li><a href="/ja/d/pegasusmon/">ペガスモン</a></li><li><a href="/ja/d/halsemon/">ホルスモン</a></li><li><a href="/ja/d/lighdramon/">ライドラモン</a></li><li><a href="/ja/d/rapidmon-armor/">ラピッドモン（アーマー体）</a></li><li><a href="/ja/d/magnamon/">マグナモン</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g-hybrid)">ハイブリッド体 <span class="cnt">11</span></h4>
+      <ul><li><a href="/ja/d/agunimon/">アグニモン</a></li><li><a href="/ja/d/lobomon/">ヴォルフモン</a></li><li><a href="/ja/d/lanamon/">ラーナモン</a></li><li><a href="/ja/d/burninggreymon/">ヴリトラモン</a></li><li><a href="/ja/d/calmaramon/">カルマーラモン</a></li><li><a href="/ja/d/kendogarurumon/">ガルムモン</a></li><li><a href="/ja/d/aldamon/">アルダモン</a></li><li><a href="/ja/d/beowolfmon/">ベオウルフモン</a></li><li><a href="/ja/d/emperorgreymon/">カイゼルグレイモン</a></li><li><a href="/ja/d/magnagarurumon/">マグナガルルモン</a></li><li><a href="/ja/d/magnagarurumon-detached/">マグナガルルモン（分離）</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g5)">完全体 <span class="cnt">114</span></h4>
+      <ul><li><a href="/ja/d/angewomon/">エンジェウーモン</a></li><li><a href="/ja/d/garudamon/">ガルダモン</a></li><li><a href="/ja/d/grapleomon/">グラップレオモン</a></li><li><a href="/ja/d/grademon/">グレイドモン</a></li><li><a href="/ja/d/iceleomon/">パンジャモン</a></li><li><a href="/ja/d/butenmon/">ブテンモン</a></li><li><a href="/ja/d/whamon/">ホエーモン</a></li><li><a href="/ja/d/magnaangemon/">ホーリーエンジェモン</a></li><li><a href="/ja/d/rizegreymon/">ライズグレイモン</a></li><li><a href="/ja/d/kimeramon/">キメラモン</a></li><li><a href="/ja/d/crescemon/">クレシェモン</a></li><li><a href="/ja/d/superstarmon/">スーパースターモン</a></li><li><a href="/ja/d/saviorhuckmon/">セイバーハックモン</a></li><li><a href="/ja/d/volcanomon/">ボルケーモン</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g6)">究極体 <span class="cnt">128</span></h4>
+      <ul><li><a href="/ja/d/varodurumon/">ヴァロドゥルモン</a></li><li><a href="/ja/d/ouryumon/">オウリュウモン</a></li><li><a href="/ja/d/cherubimon-black/">ケルビモン（悪）</a></li><li><a href="/ja/d/goldramon/">ゴッドドラモン</a></li><li><a href="/ja/d/skullmammothmon/">スカルマンモン</a></li><li><a href="/ja/d/hiandromon/">ハイアンドロモン</a></li><li><a href="/ja/d/bancholeomon/">バンチョーレオモン</a></li><li><a href="/ja/d/jupitermon/">ユピテルモン</a></li><li><a href="/ja/d/ravemon/">レイヴモン</a></li><li><a href="/ja/d/saberleomon/">サーベルレオモン</a></li><li><a href="/ja/d/pilevolcanomon/">パイルボルケーモン</a></li><li><a href="/ja/d/princemamemon/">プリンスマメモン</a></li><li><a href="/ja/d/rosemon/">ロゼモン</a></li><li><a href="/ja/d/metalgarurumon-black/">メタルガルルモン（黒）</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g7)">超究極体 <span class="cnt">28</span></h4>
+      <ul><li><a href="/ja/d/alphamon-ouryuken/">アルファモン王竜剣</a></li><li><a href="/ja/d/craniamon-enbarrmon/">クレニアムモン+アンヴァルモン</a></li><li><a href="/ja/d/imperialdramon-pm/">インペリアルドラモンPM</a></li><li><a href="/ja/d/omnimon/">オメガモン</a></li><li><a href="/ja/d/omnimon-zwart/">オメガモンズワルト</a></li><li><a href="/ja/d/chaosmon/">カオスモン</a></li><li><a href="/ja/d/chaosmon-valdur-arm/">カオスモン：ヴァロドゥルアーム</a></li><li><a href="/ja/d/gracenovamon/">グレイスノヴァモン</a></li><li><a href="/ja/d/shinegreymon-bm/">シャイングレイモンBM</a></li><li><a href="/ja/d/susanomon/">スサノオモン</a></li><li><a href="/ja/d/jupitermon-wm/">ユピテルモンWM</a></li><li><a href="/ja/d/examon/">エグザモン</a></li><li><a href="/ja/d/titamon-skullbaluchimon/">タイタモン+スカルバルキモン</a></li><li><a href="/ja/d/omnimon-alter-s/">オメガモンAlter-S</a></li></ul>
+    </div>
+<div class="seo-gen">
+      <h4 style="color:var(--g7)">超究極体Ⅱ <span class="cnt">2</span></h4>
+      <ul><li><a href="/ja/d/omnimon-zwart-defeat/">オメガモンズワルトDEFEAT</a></li><li><a href="/ja/d/omnimon-mm/">オメガモン マーシフルモード</a></li></ul>
+    </div>
+  </div>
+  <p class="seo-more"><a href="/ja/d/">全476体を見る →</a></p>
+
+  <h3>解説</h3>
+  <ul class="seo-guides">
+    <li><a href="/ja/guide/evolution-requirements/">進化条件まとめ</a></li>
+    <li><a href="/ja/guide/mega-plus-routes/">超究極体まとめ</a></li>
+    <li><a href="/ja/guide/jogress-personalities/">ジョグレスデジモンまとめ</a></li>
+    <li><a href="/ja/guide/bond-skills/">エージェントスキルによる進化</a></li>
+    <li><a href="/ja/guide/habitats/">デジモンの生息地まとめ</a></li>
+    <li><a href="/ja/guide/affinities/">属性・相性まとめ</a></li>
+    <li><a href="/ja/guide/personalities/">性格まとめ</a></li>
+    <li><a href="/ja/guide/evolution-branches/">進化の分岐まとめ</a></li>
+    <li><a href="/ja/guide/stat-focus-builds/">ステータス特化の育成</a></li>
+    <li><a href="/ja/guide/wild-catch-reach/">野生で捕まえたデジモンはどこまで進化できるか</a></li>
+    <li><a href="/ja/guide/attribute-shifts/">進化と属性の変化</a></li>
+    <li><a href="/ja/guide/signature-skills/">専用スキルの威力とSP効率</a></li>
+    <li><a href="/ja/guide/armor-hybrid/">アーマー体・ハイブリッド体まとめ</a></li>
+    <li><a href="/ja/guide/dlc-mode-change/">DLCデジモンとモードチェンジまとめ</a></li>
+  </ul>
+
+  <h3>よくある質問</h3>
+  <dl class="seo-faq">
+      <dt><a href="/ja/?view=graph">デジモン タイムストレンジャーの進化条件はどう決まりますか？</a></dt><dd>主にエージェントランクとステータス要求値の2つです。全476体のうち453体がエージェントランク条件を持ち、そのランクは進化後の世代で決まります（幼年期Ⅱ 1・成長期 1・成熟期 3・アーマー体 3・ハイブリッド体 3・完全体 5・究極体 7・超究極体 8・超究極体Ⅱ 8）。この形から外れるのは21体で、ほとんどがストーリーやイベント関連です。ステータスは最大HP・攻撃力・防御力・知力・精神・敏捷・最大SPから要求され、少数はエージェントスキルのレベルや才能も求めます。<a class="faq-go" href="/ja/?view=graph">グラフを開く</a></dd>
+      <dt><a href="/ja/?view=graph">1体のデジモンが複数に進化しますか？</a></dt><dd>ほとんどのデジモンは分岐します。最も多いコロモンは6体へ進化し、各ページの「進化後」に分岐がすべて載っています。<a class="faq-go" href="/ja/?view=graph">グラフを開く</a></dd>
+      <dt><a href="/ja/?view=list">世代は何段階ありますか？</a></dt><dd>10段階です：幼年期Ⅰ・幼年期Ⅱ・成長期・成熟期・アーマー体・ハイブリッド体・完全体・究極体・超究極体・超究極体Ⅱ。<a class="faq-go" href="/ja/?view=list">一覧を世代で絞り込む</a></dd>
+      <dt><a href="/ja/?view=skill">敵全体に当たるスキルで威力が最も高いのは？</a></dt><dd>敵全体に当たるスキルは262種あり、最も威力が高いのはアトミックブラスター（100）です。スキルタブで対象を絞れば残りも比べられます。<a class="faq-go" href="/ja/?view=skill">スキルタブを開く</a></dd>
+      <dt><a href="/ja/?view=craft">カプセルの素材はどこで手に入りますか？</a></dt><dd>製作タブにカプセルを含む製作アイテムの素材と個数があり、素材101種それぞれにフィールドの採集場所や交換所などの入手先を書いています。<a class="faq-go" href="/ja/?view=craft">製作タブを開く</a></dd>
+  </dl>
+  </div>
+</details>
+<script type="application/ld+json" id="ld-faq">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ko","mainEntity":[{"@type":"Question","name":"디지몬 타임 스트레인저의 진화 조건은 어떻게 정해지나요?","acceptedAnswer":{"@type":"Answer","text":"대부분 에이전트 랭크와 능력치로 정해집니다. 476마리 중 453마리에 랭크 조건이 있고, 요구 랭크는 진화한 뒤의 세대를 따라갑니다(유년기Ⅱ 1 · 성장기 1 · 성숙기 3 · 아머체 3 · 하이브리드체 3 · 완전체 5 · 궁극체 7 · 초궁극체 8 · 초궁극체Ⅱ 8). 이 틀에서 벗어나는 21마리는 거의 스토리·이벤트 디지몬입니다. 능력치는 최대 HP·공격력·방어력·지력·정신·민첩·최대 SP 가운데서 요구되고, 몇몇은 에이전트 스킬 레벨이나 재능 수치도 봅니다.그래프 열기"}},{"@type":"Question","name":"한 디지몬이 여러 갈래로 진화하나요?","acceptedAnswer":{"@type":"Answer","text":"대부분 갈래가 있습니다. 가장 많이 갈라지는 코로몬은 6종으로 진화하고, 디지몬 문서의 「진화 후」에 갈래가 전부 나옵니다. 그래프 열기"}},{"@type":"Question","name":"세대는 몇 단계인가요?","acceptedAnswer":{"@type":"Answer","text":"10단계입니다: 유년기Ⅰ · 유년기Ⅱ · 성장기 · 성숙기 · 아머체 · 하이브리드체 · 완전체 · 궁극체 · 초궁극체 · 초궁극체Ⅱ. 목록에서 세대별로 걸러 보기"}},{"@type":"Question","name":"적 전체를 치는 기술 중 위력이 가장 높은 것은?","acceptedAnswer":{"@type":"Answer","text":"적 전체 기술 262종 가운데 아토믹 블래스터(위력 100)가 가장 셉니다. 스킬 탭에서 대상으로 거르면 나머지도 비교됩니다. 스킬 탭 열기"}},{"@type":"Question","name":"캡슐 재료는 어디서 구하나요?","acceptedAnswer":{"@type":"Answer","text":"제작 탭에 캡슐을 포함한 제작 아이템마다 재료와 수량이 있고, 재료 101종마다 필드 채집 장소나 교환소 같은 획득처를 적어 두었습니다. 제작 탭 열기"}}]}</script>
+<!-- SEO:END -->
+
+<footer class="footer">
+  <!-- 구글 애드센스 (site/config.js 에 client·slot 을 넣으면 표시됩니다) -->
+  <div id="ad-footer" class="ad-slot" hidden></div>
+
+  <div class="support">
+    <span class="support-title">이 사이트가 도움이 되셨다면</span>
+    <div id="donate" class="donate"></div>
+  </div>
+
+  <!-- 검색 색인용 정적 페이지로 가는 입구 (크롤러가 디지몬별 문서를 찾아가는 통로) -->
+  <p class="dex-nav"><a id="dex-link" href="/d/">디지몬 도감 · 전체 476마리 목록</a><span class="dot-sep" aria-hidden="true">·</span><a id="guide-link" href="/guide/">해설 · 진화 조건의 규칙</a></p>
+
+  <p class="disclaimer">본 사이트는 반다이 남코와 무관한 비공식 팬 사이트입니다. 모든 디지몬 명칭·이미지와 프로필 설명문의 권리는 각 권리자에게 있습니다. ©BANDAI ©本郷あきよし・東映アニメーション</p>
+  <p class="credit">진화·조건 데이터: 디지몬 스토리 타임 스트레인저 · 프로필·이미지 출처: <a href="https://wikimon.net/" target="_blank" rel="noopener noreferrer">wikimon.net</a> · <a href="https://digi-api.com/" target="_blank" rel="noopener noreferrer">digi-api.com</a> · <a href="https://digimon.net/" target="_blank" rel="noopener noreferrer">digimon.net</a> · 인게임 화면 제공: <a href="https://toyagumon.tistory.com/" target="_blank" rel="noopener noreferrer">toyagumon.tistory.com</a> · 도트 모델: <a href="https://www.spriters-resource.com/pc_computer/digimonstorytimestranger/asset/491558/" target="_blank" rel="noopener noreferrer">The Spriters Resource — Digimon Dot Art</a></p>
+  <p class="legal-nav"><a id="about-link" href="/about/">사이트 소개</a><span class="dot-sep" aria-hidden="true">·</span><a id="privacy-link" href="/privacy">개인정보처리방침</a><span class="dot-sep" aria-hidden="true">·</span><a id="contact-link" href="/contact/">문의</a><span class="dot-sep" aria-hidden="true">·</span><a class="jsuk-home" href="https://home.jsuk.cloud/" title="home.jsuk.cloud"><span class="jsuk-dots" aria-hidden="true"><i></i><i></i><i></i></span>home.jsuk.cloud</a></p>
+  <!-- 버전 배지 — 푸터 좌하단, 누르면 패치노트 -->
+  <button id="ver-btn" class="ver-btn" type="button" hidden aria-haspopup="dialog"></button>
+  <span id="visits" class="visits"></span>
+</footer>
+
+<!-- 패치노트 -->
+<div id="patch" class="patch" hidden role="dialog" aria-modal="true" aria-labelledby="patch-title">
+  <div class="patch-box">
+    <div class="patch-head">
+      <h2 id="patch-title">패치노트</h2>
+      <button id="patch-close" class="icon-btn ghost" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div id="patch-body" class="patch-body"></div>
+  </div>
+</div>
+
+<!-- 바텀시트를 peek 위로 끌어올렸을 때만 뒤를 덮는 막 (눌러서 닫기) -->
+<div id="sheet-scrim" class="sheet-scrim" aria-hidden="true"></div>
+<button id="detail-close" class="detail-close" type="button" hidden aria-label="상세 닫기">✕</button>
+
+<!-- 출발/도착 디지몬 선택 팝오버 -->
+<div id="picker" class="picker" hidden role="dialog" aria-label="디지몬 선택">
+  <div class="picker-head">
+    <span id="picker-title">출발 디지몬</span>
+    <button id="picker-close" class="icon-btn ghost" type="button" aria-label="닫기">✕</button>
+  </div>
+  <input id="picker-q" type="search" placeholder="이름으로 검색" autocomplete="off" spellcheck="false">
+  <div id="picker-list" class="picker-list" role="listbox"></div>
+</div>
+
+<script src="original-site/config.js"></script>
+<script src="original-site/data/digimon.js"></script>
+<script src="original-site/data/slug.js"></script>
+<script src="original-site/data/ingame.js"></script>
+<script src="original-site/dot.js"></script>
+<script src="original-site/data/patch-notes.js"></script>
+<script src="original-site/flags.js"></script>
+<script src="original-site/gif.js"></script>
+<script src="original-site/card.js"></script>
+<script src="original-site/app.js"></script>
+</body>
+</html>

@@ -54,7 +54,7 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        web.loadUrl("file:///android_asset/index.html");
+        web.loadUrl("file:///android_asset/original.html");
     }
     @android.webkit.JavascriptInterface
     public boolean isSystemDarkMode() {

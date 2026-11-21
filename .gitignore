@@ -17,3 +17,4 @@ local.properties
 
 # Numbered backup files
 *.bak[0-9]*
+.original-reference/
