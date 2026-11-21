@@ -21,6 +21,10 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Download offline in-game images
+        run: |
+          node tools/download-ingame.mjs 1108
+          test "$(find app/src/main/assets/images/ingame -name '*.webp' | wc -l)" -eq 1108
       - run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:

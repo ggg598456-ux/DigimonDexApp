@@ -1,0 +1,19 @@
+# Downloaded in-game images (included during APK build)
+app/src/main/assets/images/ingame/
+
+# Local download logs and test files
+ingame-download.log
+.ingame-test/
+
+# Android / Gradle build outputs
+.gradle/
+build/
+app/build/
+local.properties
+
+# Local backups
+*.bak
+*.bak-*
+
+# Numbered backup files
+*.bak[0-9]*
