@@ -103,7 +103,15 @@ public class MainActivity extends Activity {
     }
 
     @Override public void onBackPressed() {
-        if (web.canGoBack()) web.goBack(); else super.onBackPressed();
+        web.evaluateJavascript(
+            "(function(){if(!document.body.classList.contains('graph-fullscreen'))return false;document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return true;})()",
+            result -> {
+                if (!"true".equals(result)) {
+                    if (web.canGoBack()) web.goBack();
+                    else MainActivity.super.onBackPressed();
+                }
+            }
+        );
     }
     @Override protected void onDestroy() {
         web.destroy();

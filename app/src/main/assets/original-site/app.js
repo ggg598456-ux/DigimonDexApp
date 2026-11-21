@@ -1942,7 +1942,7 @@ function select(name, opts = {}) {
     syncPathBar();
     renderGraph(true);
   } else if (state.view === 'graph') {
-    renderGraph(opts.keepView !== true);
+    renderGraph(opts.keepView !== true && !document.body.classList.contains('graph-fullscreen'));
   }
   if (matchMedia('(max-width: 860px)').matches && opts.silent !== true && state.mode !== 'path') {
     // 이미 전체 화면으로 펼쳐 놓았다면 그 단을 유지한다
