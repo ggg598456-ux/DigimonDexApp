@@ -40,7 +40,6 @@ function restorePosition(){
   if(!mq.matches){
     const item=Array.from(results.querySelectorAll(':scope > .mon'))
       .find(el=>el.dataset.mon===(portraitTarget!==null?portraitTarget:savedAnchor));
-    portraitTarget=null;
     if(item){
       const top=item.getBoundingClientRect().top-
         results.getBoundingClientRect().top+results.scrollTop;
