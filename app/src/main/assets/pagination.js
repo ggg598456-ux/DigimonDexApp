@@ -12,6 +12,8 @@ let savedScroll=0;
 let savedAnchor=null;
 let lastLandscape=mq.matches;
 let restoring=false;
+let selectedMon=null;
+let portraitTarget=null;
 
 function getResults(){
   return root.querySelector('.layout .results');
@@ -37,7 +39,8 @@ function restorePosition(){
   restoring=true;
   if(!mq.matches){
     const item=Array.from(results.querySelectorAll(':scope > .mon'))
-      .find(el=>el.dataset.mon===savedAnchor);
+      .find(el=>el.dataset.mon===(portraitTarget!==null?portraitTarget:savedAnchor));
+    portraitTarget=null;
     if(item){
       const top=item.getBoundingClientRect().top-
         results.getBoundingClientRect().top+results.scrollTop;
@@ -76,6 +79,7 @@ function update(){
   const landscape=mq.matches;
   const rotated=landscape!==lastLandscape;
   lastLandscape=landscape;
+  if(rotated&&!landscape&&selectedMon!==null)portraitTarget=selectedMon;
   if(rotated&&landscape&&savedAnchor!==null){
     const anchorIndex=items.findIndex(el=>el.dataset.mon===savedAnchor);
     if(anchorIndex>=0)pendingSelection=savedAnchor;
@@ -152,7 +156,7 @@ document.addEventListener('click',e=>{
 
 document.addEventListener('click',e=>{
   const button=e.target.closest('[data-mon]');
-  if(button)pendingSelection=button.dataset.mon;
+  if(button){pendingSelection=button.dataset.mon;selectedMon=button.dataset.mon;}
 },true);
 
 const observer=new MutationObserver(()=>{
