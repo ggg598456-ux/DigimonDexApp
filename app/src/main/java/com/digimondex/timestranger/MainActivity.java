@@ -22,7 +22,15 @@ public class MainActivity extends Activity {
                 android.graphics.Insets bars = insets.getInsets(
                     android.view.WindowInsets.Type.systemBars()
                 );
-                v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                android.view.ViewGroup.MarginLayoutParams params =
+                    (android.view.ViewGroup.MarginLayoutParams) v.getLayoutParams();
+                if (params.leftMargin != bars.left ||
+                    params.topMargin != bars.top ||
+                    params.rightMargin != bars.right ||
+                    params.bottomMargin != bars.bottom) {
+                    params.setMargins(bars.left, bars.top, bars.right, bars.bottom);
+                    v.setLayoutParams(params);
+                }
                 return insets;
             });
             web.requestApplyInsets();
