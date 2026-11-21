@@ -1,0 +1,107 @@
+(()=>{
+'use strict';
+
+const root=document.getElementById('content');
+const mq=window.matchMedia('(orientation:landscape) and (min-width:761px)');
+let page=0;
+let pageSize=5;
+let lastSignature='';
+let pendingSelection=null;
+let lastResults=null;
+
+const style=document.createElement('style');
+style.textContent=`
+@media (orientation:landscape) and (min-width:761px){
+  .results{max-height:none!important;height:auto!important;overflow:visible!important}
+  .results > .mon[hidden]{display:none!important}
+  .page-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+  .page-controls button{background:#203e65;color:#fff;border:1px solid #567db2;border-radius:8px;padding:9px 12px}
+  .page-controls button:disabled{opacity:.35}
+}
+`;
+document.head.appendChild(style);
+
+function update(){
+  const results=root.querySelector('.layout .results');
+  const detail=document.getElementById('detail');
+  if(!results||!detail)return;
+
+  const items=Array.from(results.querySelectorAll(':scope > .mon'));
+  const signature=items.map(el=>el.dataset.mon).join(',');
+  const rebuilt=results!==lastResults;
+  const changed=signature!==lastSignature;
+
+  if(changed)page=0;
+  lastSignature=signature;
+  lastResults=results;
+
+  const selected=pendingSelection;
+  pendingSelection=null;
+
+  if(!mq.matches){
+    items.forEach(el=>el.hidden=false);
+    results.parentElement.querySelector('.page-controls')?.remove();
+
+    if(selected!==null){
+      const item=items.find(el=>el.dataset.mon===selected);
+      if(item){
+        requestAnimationFrame(()=>{
+          const container=results;
+          const top=item.getBoundingClientRect().top-container.getBoundingClientRect().top+container.scrollTop;
+          container.scrollTop=Math.max(0,top);
+        });
+      }
+    }
+    return;
+  }
+
+  items.forEach(el=>el.hidden=false);
+  const available=Math.max(180,Math.min(detail.getBoundingClientRect().height,window.innerHeight)-90);
+  const itemHeight=items[0]?.getBoundingClientRect().height||65;
+  pageSize=Math.max(2,Math.min(12,Math.floor(available/Math.max(1,itemHeight))));
+  const pages=Math.max(1,Math.ceil(items.length/pageSize));
+
+  if(selected!==null){
+    const index=items.findIndex(el=>el.dataset.mon===selected);
+    if(index>=0)page=Math.floor(index/pageSize);
+  }
+
+  page=Math.max(0,Math.min(page,pages-1));
+  items.forEach((el,i)=>{
+    el.hidden=i<page*pageSize||i>=(page+1)*pageSize;
+  });
+
+  let controls=results.parentElement.querySelector('.page-controls');
+  if(!controls){
+    controls=document.createElement('div');
+    controls.className='page-controls';
+    controls.innerHTML='<button type="button" data-page="-1">◀ 이전</button><span class="page-label"></span><button type="button" data-page="1">다음 ▶</button>';
+    results.after(controls);
+  }
+
+  controls.querySelector('.page-label').textContent=(page+1)+' / '+pages;
+  controls.querySelector('[data-page="-1"]').disabled=page===0;
+  controls.querySelector('[data-page="1"]').disabled=page===pages-1;
+}
+
+document.addEventListener('click',e=>{
+  const button=e.target.closest('[data-page]');
+  if(!button)return;
+  pendingSelection=null;
+  page+=Number(button.dataset.page);
+  update();
+});
+
+document.addEventListener('click',e=>{
+  const button=e.target.closest('[data-mon]');
+  if(button)pendingSelection=button.dataset.mon;
+},true);
+
+const observer=new MutationObserver(()=>{
+  requestAnimationFrame(update);
+});
+observer.observe(root,{childList:true});
+
+window.addEventListener('resize',()=>requestAnimationFrame(update));
+requestAnimationFrame(update);
+})();
