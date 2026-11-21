@@ -24,12 +24,49 @@ html[data-theme="light"] #theme-toggle{background:#fff;color:#21466e;border-colo
 header h1{padding-right:54px}
 `;
 document.head.appendChild(style);
-let theme='dark';
-try{theme=localStorage.getItem('digimondex-theme')==='light'?'light':'dark'}catch(e){}
+const systemTheme=window.matchMedia('(prefers-color-scheme: dark)');
+let mode='auto';
+try {
+  const saved=localStorage.getItem('digimondex-theme');
+  if(saved==='light'||saved==='dark') mode=saved;
+} catch(e) {}
 const button=document.createElement('button');
-button.id='theme-toggle';button.type='button';button.setAttribute('aria-label','화면 테마 전환');
-function apply(){document.documentElement.dataset.theme=theme;button.textContent=theme==='dark'?'☀️':'🌙';button.title=theme==='dark'?'라이트 모드로 전환':'다크 모드로 전환'}
-button.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';try{localStorage.setItem('digimondex-theme',theme)}catch(e){}apply()});
+button.id='theme-toggle';
+button.type='button';
+button.setAttribute('aria-label','화면 테마 전환');
+function apply(){
+  let dark=systemTheme.matches;
+  try {
+    if(window.AndroidTheme && typeof window.AndroidTheme.isSystemDarkMode==='function'){
+      dark=window.AndroidTheme.isSystemDarkMode();
+    }
+  } catch(e) {}
+  const theme=mode==='auto'?(dark?'dark':'light'):mode;
+  document.documentElement.dataset.theme=theme;
+  button.textContent=mode==='auto'?'🔄':mode==='dark'?'🌙':'☀️';
+  button.title=mode==='auto'?'시스템 설정 따르기':mode==='dark'?'다크 모드':'라이트 모드';
+  try {
+    if(window.AndroidTheme && typeof window.AndroidTheme.setAppTheme==='function'){
+      window.AndroidTheme.setAppTheme(theme);
+    }
+  } catch(e) {}
+}
+button.addEventListener('click',()=>{
+  mode=mode==='auto'?'light':mode==='light'?'dark':'auto';
+  try {
+    if(mode==='auto') localStorage.removeItem('digimondex-theme');
+    else localStorage.setItem('digimondex-theme',mode);
+  } catch(e) {}
+  apply();
+});
+if(systemTheme.addEventListener){
+  systemTheme.addEventListener('change',()=>{if(mode==='auto')apply()});
+} else if(systemTheme.addListener){
+  systemTheme.addListener(()=>{if(mode==='auto')apply()});
+}
+window.refreshSystemTheme=function(){
+  if(mode==='auto') apply();
+};
 document.querySelector('header').appendChild(button);
 apply();
 })();
