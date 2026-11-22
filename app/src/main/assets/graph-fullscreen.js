@@ -47,8 +47,8 @@
       detail.classList.add('open');
       detail.classList.remove('full');
       closeBtn.hidden = false;
-      scrim.classList.add('on');
-      scrim.style.opacity = '1';
+      scrim.classList.remove('on', 'dragging');
+        scrim.style.opacity = '0';
     }, 0);
   });
 

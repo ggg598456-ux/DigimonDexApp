@@ -2968,3 +2968,25 @@ body.graph-fullscreen #sheet-scrim {
 body.graph-fullscreen #detail-close:not([hidden]) {
   z-index: 202 !important;
 }
+
+
+/* v0.4: 전체화면에서 배경 제거 및 정보창 터치 허용 */
+body.graph-fullscreen #sheet-scrim,
+body.graph-fullscreen #sheet-scrim.on {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+body.graph-fullscreen #detail.open {
+  z-index: 1000 !important;
+  pointer-events: auto !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y !important;
+}
+
+body.graph-fullscreen #detail-close:not([hidden]) {
+  z-index: 1001 !important;
+  pointer-events: auto !important;
+}
