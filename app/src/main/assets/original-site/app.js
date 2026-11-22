@@ -224,7 +224,7 @@ const agRankOf = (ap) => {
 };
 const agNextRank = (ap) => AGENT_RANKS.find((x) => x.need > ap) || null;
 const quadL = (g) => pick(g.group, g.gE, g.gJ);
-const persIco = (p) => { const g = PERS_GROUP.get(p); return g ? `<img class="pers-ico" src="/icons/${g.icon}.webp" alt="">` : ''; };
+const persIco = (p) => { const g = PERS_GROUP.get(p); return g ? `<img class="pers-ico" src="icons/${g.icon}.webp" alt="">` : ''; };
 const persTag = (p, cls = '') => {
   if (!p) return '';
   const g = PERS_GROUP.get(p);
@@ -803,7 +803,7 @@ const ATTR_ICON = {
   프리: 'free', 배리어블: 'variable', 불명: 'unknown',
 };
 const attrIcon = (a) => (ATTR_ICON[a]
-  ? `<img class="attr-ico" src="/icons/attr-${ATTR_ICON[a]}.png" alt="" loading="lazy" decoding="async">` : '');
+  ? `<img class="attr-ico" src="icons/attr-${ATTR_ICON[a]}.png" alt="" loading="lazy" decoding="async">` : '');
 /* 원소 상성용 아이콘·색 클래스 */
 const ELEM_UI = {
   화염: ['🔥', 'e-fire'], 수류: ['💧', 'e-water'], 자연: ['🌿', 'e-plant'], 얼음: ['❄️', 'e-ice'],
@@ -2298,6 +2298,18 @@ $('#view-home').addEventListener('click', () => setView('home'));
 $('#view-graph').addEventListener('click', () => setView('graph'));
 /* 홈의 소개 카드는 진짜 링크(/?view=list)지만, 앱 안에서는 새로 읽지 않고 탭만 바꾼다 */
 $('#home-view').addEventListener('click', (e) => {
+  /* 오프라인 APK: 홈의 디지몬 링크를 내부 진화 트리로 연결 */
+  const monLink = e.target.closest('a[data-mon]');
+  if (monLink && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.button) {
+    const name = BY_SLUG.get(monLink.dataset.mon);
+    if (name) {
+      e.preventDefault();
+      setView('graph');
+      select(name);
+      return;
+    }
+  }
+
   /* 목차 — 홈은 자체 스크롤 영역이라 브라우저 기본 앵커 이동이 듣지 않는다 */
   const toc = e.target.closest('a.toc-go');
   if (toc && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.button) {
@@ -3669,7 +3681,7 @@ function agNodeHtml(s, pos, cls, attr) {
     style="left:${pos.x}px;top:${pos.y}px" data-eff="${esc(agEff(s))}" data-nm="${esc(agName(s))}"
     data-cost="${s.cost != null ? s.cost : ''}" title="${esc(agName(s))}">
     <span class="ag-tile ag-k-${kind.cls}">
-      <span class="ag-ico">${emb ? `<img src="/icons/${emb}.webp" alt="">` : (kind.svg || esc(kind.ico))}</span>
+      <span class="ag-ico">${emb ? `<img src="icons/${emb}.webp" alt="">` : (kind.svg || esc(kind.ico))}</span>
       ${s.cost ? `<span class="ag-node-c">${s.cost}</span>` : ''}
       ${gist ? `<span class="ag-node-g">${esc(gist)}</span>` : ''}
     </span>
@@ -4187,7 +4199,7 @@ function renderPers() {
         <div class="pc-q ${qi < 2 ? 'pc-q-top' : 'pc-q-bottom'}" style="--qc:${QUAD_COLOR[g.group]}">
           <span class="pc-q-lab">${esc(quadL(g))}<em>${esc(pick(g.stat, g.stE, g.stJ))}</em></span>
           <div class="pc-cells">
-            <img class="pc-q-ico" src="/icons/${g.icon}.webp" alt="">
+            <img class="pc-q-ico" src="icons/${g.icon}.webp" alt="">
             ${g.pers.map((p, pi) => `<button class="pc-cell" type="button" data-goto-pers="${esc(p.name)}">
               <i>${qi * 4 + pi + 1}</i>${esc(persL(p.name))}<em>${esc(pick(p.stat, p.stE, p.stJ))}</em>
             </button>`).join('')}
@@ -4200,7 +4212,7 @@ function renderPers() {
     const stat = pick(g.stat, g.stE, g.stJ);
     return `<section class="pq" style="--qc:${qc}">
       <header class="pq-head">
-        <img class="pq-ico" src="/icons/${g.icon}.webp" alt="">
+        <img class="pq-ico" src="icons/${g.icon}.webp" alt="">
         <h3>${esc(quadL(g))}</h3><span class="pq-stat">${esc(stat)}</span>
       </header>
       <div class="pq-common">

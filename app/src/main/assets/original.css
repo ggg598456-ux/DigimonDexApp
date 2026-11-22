@@ -2947,3 +2947,24 @@ body.graph-fullscreen #graph-view .graph-toolbar > #graph-fullscreen {
   width: 42px !important;
   height: 42px !important;
 }
+
+/* v0.4: 전체화면 정보창이 어두운 배경 위에 표시되도록 수정 */
+body.graph-fullscreen .layout {
+  z-index: auto !important;
+}
+
+body.graph-fullscreen #detail.open {
+  z-index: 201 !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+body.graph-fullscreen #sheet-scrim {
+  z-index: 200 !important;
+}
+
+body.graph-fullscreen #detail-close:not([hidden]) {
+  z-index: 202 !important;
+}
