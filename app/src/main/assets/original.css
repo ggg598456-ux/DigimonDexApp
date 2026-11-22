@@ -2884,3 +2884,66 @@ body.graph-fullscreen #graph-view[hidden] {
     min-height: 0;
   }
 }
+
+/* v0.4: 스마트폰 가로모드 푸터 숨기기 및 그래프 확장 */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 960px) {
+  body:not(.graph-fullscreen) .footer {
+    display: none !important;
+  }
+
+  body:not(.graph-fullscreen) #graph-view {
+    height: calc(100dvh - var(--graph-top, 180px)) !important;
+    min-height: 200px !important;
+  }
+
+  body:not(.graph-fullscreen) #stage {
+    min-height: 0 !important;
+  }
+}
+
+/* 전체화면에서도 종료 버튼은 항상 표시 */
+body.graph-fullscreen #graph-fullscreen {
+  display: grid !important;
+  place-items: center;
+  position: fixed !important;
+  top: max(10px, env(safe-area-inset-top)) !important;
+  right: max(12px, env(safe-area-inset-right)) !important;
+  z-index: 110 !important;
+  width: 42px;
+  height: 42px;
+  padding: 0 !important;
+  font-size: 20px;
+  border-radius: 10px;
+  background: var(--surface) !important;
+  box-shadow: var(--shadow-lg);
+}
+
+body.graph-fullscreen #graph-view .graph-toolbar {
+  display: contents !important;
+}
+
+body.graph-fullscreen #graph-view .graph-toolbar > :not(#graph-fullscreen) {
+  display: none !important;
+}
+
+/* v0.4: 전체화면 종료 버튼을 화면 위에 고정 */
+body.graph-fullscreen #graph-view .graph-toolbar {
+  display: block !important;
+  position: static !important;
+  flex: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: visible !important;
+}
+
+body.graph-fullscreen #graph-view .graph-toolbar > #graph-fullscreen {
+  display: grid !important;
+  position: fixed !important;
+  top: max(10px, env(safe-area-inset-top)) !important;
+  right: max(12px, env(safe-area-inset-right)) !important;
+  z-index: 110 !important;
+  width: 42px !important;
+  height: 42px !important;
+}
