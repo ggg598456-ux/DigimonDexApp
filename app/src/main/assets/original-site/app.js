@@ -2006,7 +2006,11 @@ const sheet = (() => {
   };
 
   detail.addEventListener('touchstart', (e) => {
-    if (!isMobile() || !isOpen() || e.touches.length !== 1) { drag = null; return; }
+      if (document.body.classList.contains('graph-fullscreen')) {
+        drag = null;
+        return;
+      }
+      if (!isMobile() || !isOpen() || e.touches.length !== 1) { drag = null; return; }
     const t = e.touches[0];
     const top0 = detail.getBoundingClientRect().top;
     drag = {

@@ -12,6 +12,8 @@
   if (!button || !detail || !stage) return;
 
   let fullscreen = false;
+  const detailHome = document.createComment('detail original position');
+  detail.parentNode.insertBefore(detailHome, detail);
 
   function closePopup() {
     detail.classList.remove('open', 'full', 'dragging');
@@ -23,8 +25,12 @@
 
   function setFullscreen(on) {
     fullscreen = on;
-    if (!on) closePopup();
-
+    if (!on) {
+      closePopup();
+      detailHome.parentNode.insertBefore(detail, detailHome.nextSibling);
+    } else {
+      body.appendChild(detail);
+    }
     body.classList.toggle('graph-fullscreen', on);
 
     button.setAttribute('aria-pressed', String(on));
@@ -45,7 +51,8 @@
     setTimeout(() => {
       if (!fullscreen) return;
       detail.classList.add('open');
-      detail.classList.remove('full');
+        detail.classList.remove('full', 'dragging');
+        detail.scrollTop = 0;
       closeBtn.hidden = false;
       scrim.classList.remove('on', 'dragging');
         scrim.style.opacity = '0';
